@@ -1045,10 +1045,10 @@ export default function GamePage({ onEnterBar }: { onEnterBar: () => void }) {
   // A coach card the round outlived has done its job, the same rule as the
   // walkthrough's: the next round that reaches a fourth miss is left alone.
   const kidsIntroShown = useRef(false);
-  if (kidsIntro) kidsIntroShown.current = true;
   useEffect(() => {
+    if (kidsIntro) kidsIntroShown.current = true;
     if (kidsIntroShown.current && !kidsSeen && round.status !== "playing") endKidsIntro();
-  }, [round.status, kidsSeen, endKidsIntro]);
+  }, [kidsIntro, round.status, kidsSeen, endKidsIntro]);
   const openKidsMenu = useCallback(() => {
     if (!kidsSeen) endKidsIntro();
     setShowKidsMenu(true);
