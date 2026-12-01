@@ -557,14 +557,26 @@ export function useTicketStack(items: TicketItem[]): TicketStack {
   };
 }
 
-/** The slot itself. Renders nothing until the first clue. */
-export function TicketSlot({ stack, Piece }: { stack: TicketStack; Piece: ComponentType<TicketPieceProps> }) {
+/** The slot itself. Renders nothing until the first clue. `nudge` rings the
+ * newest piece, for a player with nothing else to go on (shared/stuck.ts). */
+export function TicketSlot({
+  stack,
+  Piece,
+  nudge = false,
+}: {
+  stack: TicketStack;
+  Piece: ComponentType<TicketPieceProps>;
+  nudge?: boolean;
+}) {
   const { newest, leaving, done } = stack;
   if (!newest && !leaving) return null;
   return (
     <div className="tickets tickets--slot">
       {newest && (
-        <div className="ticket-feed ticket-feed--print" key={`c${newest.index}`}>
+        <div
+          className={nudge ? "ticket-feed ticket-feed--print ticket-feed--nudge" : "ticket-feed ticket-feed--print"}
+          key={`c${newest.index}`}
+        >
           <div className="ticket-feed__inner">
             <Piece index={newest.index} text={newest.text} ring />
           </div>

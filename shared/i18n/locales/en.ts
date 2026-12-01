@@ -263,7 +263,6 @@ const en = {
     room: (pct: number) => `${pct}% of diners got today's Special`,
     mostIn: (n: number) => `most in ${n}`,
   },
-  stuck: "Nothing close yet. Try the clue ticket.",
   kidsMenu: {
     blurb: (n: number) =>
       plural("en", n, { one: "Only 1 dish could still be the answer.", other: `${n} dishes could still be the answer.` }),

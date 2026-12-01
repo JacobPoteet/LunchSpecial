@@ -263,7 +263,6 @@ const es: Messages = {
     room: (pct: number) => `El ${pct}\u00a0% de los comensales acertó el Especial de hoy`,
     mostIn: (n: number) => `la mayoría en ${n}`,
   },
-  stuck: "Nada cerca todavía. Lee la pista.",
   kidsMenu: {
     blurb: (n: number) =>
       plural("es", n, {
