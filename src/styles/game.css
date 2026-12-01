@@ -803,17 +803,6 @@
   color: var(--ink);
 }
 
-/* The nudge for a player two guesses in with nothing to show (shared/stuck.ts).
-   Quiet italic under the punch card, the same voice as the hint above the
-   order bar, so it reads as the kitchen leaning over and not as an alert. */
-.stuck-note {
-  margin: 0 0 var(--space-12);
-  text-align: center;
-  font-size: var(--fs-md);
-  font-style: italic;
-  color: var(--ink-soft);
-}
-
 /* The distribution before there is one: six empty bars said "0" six times. */
 .dist-empty {
   margin: 0 0 var(--space-12);
@@ -2986,6 +2975,29 @@ textarea.dish-request__input {
   animation: ticket-bell 0.6s ease-out calc(var(--ticket-start) + 0.5s) backwards;
 }
 
+/* Two guesses with nothing to show (shared/stuck.ts): the newest ticket takes
+   the walkthrough's mustard ring, so the board points at the clue without a
+   sentence. Three pulses once the paper stops, then the ring holds. A finite
+   run under five seconds, so there is nothing to pause. */
+.ticket-feed--nudge .ticket {
+  box-shadow: var(--shadow-ticket), 0 0 0 3px rgb(var(--mustard-rgb) / 0.85);
+}
+
+.ticket-feed--print.ticket-feed--nudge .ticket {
+  animation:
+    ticket-swing 0.8s ease-out calc(var(--ticket-start) + 0.5s) backwards,
+    ticket-nudge 1.5s ease-out calc(var(--ticket-start) + 0.5s) 3 backwards;
+}
+
+/* Ripples out, then grows back to the resting ring, so the last pulse ends
+   where the box stays. */
+@keyframes ticket-nudge {
+  0% { box-shadow: var(--shadow-ticket), 0 0 0 3px rgb(var(--mustard-rgb) / 0.85); }
+  60% { box-shadow: var(--shadow-ticket), 0 0 0 12px rgb(var(--mustard-rgb) / 0); }
+  61% { box-shadow: var(--shadow-ticket), 0 0 0 0 rgb(var(--mustard-rgb) / 0); }
+  100% { box-shadow: var(--shadow-ticket), 0 0 0 3px rgb(var(--mustard-rgb) / 0.85); }
+}
+
 /* The four attribute tiles flip over one at a time, left to right, instead of
    all resolving on the same frame — the guess's answer arrives as a sequence
    you can read rather than a block that blinks.
@@ -3575,6 +3587,22 @@ textarea.dish-request__input {
   color: var(--cherry);
 }
 
+/* At 320px the hint needs the room more than the cloche does: at full size it
+   wrapped "What'll it be?" onto a second line. */
+@media (max-width: 340px) {
+  .special-line {
+    gap: var(--space-8);
+  }
+  .special-line img {
+    width: 40px;
+    height: 33px;
+  }
+  .special-line--bar .special-line__glass {
+    width: 40px;
+    font-size: 1.8rem;
+  }
+}
+
 .win-toast--bar {
   background: var(--cherry);
   color: var(--on-cherry);
@@ -4030,6 +4058,8 @@ textarea.dish-request__input {
   .guesses > .guess-row:first-child,
   .ticket-feed--print,
   .ticket-feed--print .ticket,
+  /* The stuck ring holds steady. */
+  .ticket-feed--print.ticket-feed--nudge .ticket,
   .ticket-feed--leaving,
   .ticket__bell,
   .modal--receipt .receipt__head,

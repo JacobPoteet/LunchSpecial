@@ -15,7 +15,8 @@ import type { GuessFeedback } from "./types";
 /** Guesses it takes before a blank board earns the nudge. */
 export const STUCK_AFTER = 2;
 
-// What the nudge says is `t.stuck`: a fragment that names no dish and no clue's content.
+// The nudge is drawn, never said: a ring on the newest clue ticket
+// (.ticket-feed--nudge in game.css). The clue itself is already announced.
 
 type Probe = Pick<GuessFeedback, "correct" | "matchedIngredients" | "attributes">;
 

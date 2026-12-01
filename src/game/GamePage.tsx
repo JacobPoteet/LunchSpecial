@@ -1228,11 +1228,6 @@ export default function GamePage({ onEnterBar }: { onEnterBar: () => void }) {
                   }
                 />
                 <PunchCard used={MAX_GUESSES - remaining} total={MAX_GUESSES} />
-                {isStuck(round.guesses) && !pending && (
-                  <p className="stuck-note" role="status" aria-live="polite">
-                    {t.stuck}
-                  </p>
-                )}
               </>
             )}
           </>
@@ -1249,7 +1244,11 @@ export default function GamePage({ onEnterBar }: { onEnterBar: () => void }) {
             earns one, and on a phone four guess rows pushed every ticket two
             screens below the order bar. Older tickets stay under the guesses,
             where they are looked back at rather than read. See TicketSlot. */}
-        <TicketSlot stack={tickets} Piece={ClueTicket} />
+        <TicketSlot
+          stack={tickets}
+          Piece={ClueTicket}
+          nudge={round.status === "playing" && isStuck(round.guesses)}
+        />
 
         <div className="guesses">
           {coachBeat === "read" && !pending && <CoachMark beat="read" onDismiss={endCoaching} />}

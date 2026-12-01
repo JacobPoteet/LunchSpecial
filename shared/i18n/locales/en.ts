@@ -263,7 +263,6 @@ const en = {
     room: (pct: number) => `${pct}% of diners got today's Special`,
     mostIn: (n: number) => `most in ${n}`,
   },
-  stuck: "Nothing close yet. Try the clue ticket.",
   kidsMenu: {
     blurb: (n: number) =>
       plural("en", n, { one: "Only 1 dish could still be the answer.", other: `${n} dishes could still be the answer.` }),
@@ -424,8 +423,9 @@ const en = {
     specialRandom: "Chef's choice",
     specialDaily: "Daily Special",
     onTheHouse: "on the house",
+    // One line on a phone: the section head above already says what this is.
     hint: (n: number) =>
-      `A mystery dish with **${plural("en", n, { one: "1 ingredient", other: `${n} ingredients` })}**. What'll it be?`,
+      `**${plural("en", n, { one: "1 ingredient", other: `${n} ingredients` })}**. What'll it be?`,
     loading: "Firing up the grill…",
     guessFailed: "The kitchen didn't catch that order. Check your connection and try again.",
   },
@@ -477,7 +477,7 @@ const en = {
     nothingOnTap: "Nothing on tap",
     special: "Tonight's Nightcap",
     hint: (n: number) =>
-      `A mystery pour with **${plural("en", n, { one: "1 ingredient", other: `${n} ingredients` })}**. What's it going to be?`,
+      `**${plural("en", n, { one: "1 ingredient", other: `${n} ingredients` })}**. What's yours?`,
     loading: "Wiping down the bar…",
     placeholder: "Order a drink…",
     inputLabel: "Guess a drink",

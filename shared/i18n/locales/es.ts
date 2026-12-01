@@ -263,7 +263,6 @@ const es: Messages = {
     room: (pct: number) => `El ${pct}\u00a0% de los comensales acertó el Especial de hoy`,
     mostIn: (n: number) => `la mayoría en ${n}`,
   },
-  stuck: "Nada cerca todavía. Lee la pista.",
   kidsMenu: {
     blurb: (n: number) =>
       plural("es", n, {
@@ -414,7 +413,7 @@ const es: Messages = {
     specialRandom: "Sugerencia del chef",
     specialDaily: "Especial del día",
     onTheHouse: "invita la casa",
-    hint: (n: number) => `Un plato misterioso con **${ingredients(n)}**. ¿Qué va a ser?`,
+    hint: (n: number) => `**${ingredients(n)}**. ¿Qué pides?`,
     loading: "Encendiendo la plancha…",
     guessFailed: "La cocina no oyó ese pedido. Revisa tu conexión y vuelve a intentarlo.",
   },
@@ -466,7 +465,7 @@ const es: Messages = {
     lastCall: "Última ronda en",
     nothingOnTap: "Nada que servir",
     special: "La última copa de esta noche",
-    hint: (n: number) => `Una bebida misteriosa con **${ingredients(n)}**. ¿Qué va a ser?`,
+    hint: (n: number) => `**${ingredients(n)}**. ¿Qué tomas?`,
     loading: "Limpiando la barra…",
     placeholder: "Pide una bebida…",
     inputLabel: "Adivina una bebida",
