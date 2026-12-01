@@ -3587,6 +3587,22 @@ textarea.dish-request__input {
   color: var(--cherry);
 }
 
+/* At 320px the hint needs the room more than the cloche does: at full size it
+   wrapped "What'll it be?" onto a second line. */
+@media (max-width: 340px) {
+  .special-line {
+    gap: var(--space-8);
+  }
+  .special-line img {
+    width: 40px;
+    height: 33px;
+  }
+  .special-line--bar .special-line__glass {
+    width: 40px;
+    font-size: 1.8rem;
+  }
+}
+
 .win-toast--bar {
   background: var(--cherry);
   color: var(--on-cherry);
