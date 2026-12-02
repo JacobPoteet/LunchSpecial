@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- AI-GENERATED PLACEHOLDER: replace with commissioned art. See ASSETS.md ("ai-lantern.svg"). -->
+  <!-- A round red paper lantern with gold caps and a tassel: the pin on each clue ticket and the mark on the bar's coasters. -->
+  <path d="M12 0v3" stroke="#7a5a1c" stroke-width="1"/>
+  <rect x="8.4" y="3" width="7.2" height="2" rx=".6" fill="#d9a521"/>
+  <ellipse cx="12" cy="11.4" rx="8" ry="6.6" fill="#c8102e"/>
+  <path d="M12 4.8c-2.4 1.6-2.4 11.6 0 13.2M12 4.8c2.4 1.6 2.4 11.6 0 13.2M8 5.8c-4 2.4-4 8.8 0 11.2M16 5.8c4 2.4 4 8.8 0 11.2" fill="none" stroke="#8e0c1f" stroke-width=".8"/>
+  <rect x="8.4" y="17.6" width="7.2" height="2" rx=".6" fill="#d9a521"/>
+  <path d="M12 19.6v4.2M10.8 20v3.4M13.2 20v3.4" stroke="#d9a521" stroke-width=".9"/>
+</svg>

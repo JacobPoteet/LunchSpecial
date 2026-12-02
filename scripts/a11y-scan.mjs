@@ -364,6 +364,53 @@ const SCANS = [
       await page.waitForSelector(".xm-sign");
     },
   },
+  {
+    name: "Lunar New Year: board after a miss (palette, sign, lanterns, tangerines, cloche)",
+    async setup(page) {
+      await page.goto(`${BASE}/?special=${TARGET_SLUG}&occasion=lunar`, { waitUntil: "domcontentloaded" });
+      await page.waitForSelector(".lny-cloche__btn");
+      await guess(page, WRONG_GUESS);
+      await page.waitForSelector(".attr-tile--revealed");
+      await page.waitForSelector(".ticket");
+    },
+  },
+  {
+    // The envelope opened: the cloche's live region has spoken.
+    name: "Lunar New Year: the red envelope opened",
+    async setup(page) {
+      await page.click(".lny-cloche__btn");
+      await page.waitForSelector(".lny-cloche__envelope");
+    },
+  },
+  {
+    // The palette swap reaches the check: lacquer-red share button and frame.
+    name: "Lunar New Year: the check (red palette, verdict art)",
+    async setup(page) {
+      await guess(page, "Ramen");
+      await page.waitForSelector(".modal--receipt");
+      await page.waitForSelector(".lny-verdict");
+    },
+  },
+  {
+    name: "Lunar New Year: Kids' Menu pill (fourth miss, in costume)",
+    async setup(page) {
+      await page.goto(`${BASE}/?special=${TARGET_SLUG}&occasion=lunar`, { waitUntil: "domcontentloaded" });
+      await page.waitForSelector(".lny-cloche__btn");
+      await missFourTimes(page);
+    },
+  },
+  {
+    name: "Lunar New Year: bar mid-round (gold neon in costume, coaster)",
+    async setup(page) {
+      await page.goto(`${BASE}/?bar=1&handoff=1&nightcap=${TARGET_DRINK}&occasion=lunar`, {
+        waitUntil: "domcontentloaded",
+      });
+      await page.waitForSelector(BAR_INPUT);
+      await pour(page, WRONG_POUR);
+      await page.waitForSelector(".ticket--coaster");
+      await page.waitForSelector(".lny-sign");
+    },
+  },
   // Spanish (`?locale=es`), the first real second language. Longer words on
   // the same tiles, pills and tickets, so the states where the words are
   // tightest and the ones where the bar's palette meets them. A draft is

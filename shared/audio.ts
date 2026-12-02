@@ -395,6 +395,12 @@ export const OCCASION_SFX: { [K in OccasionId]?: Partial<Record<SfxName, string>
     "round-lost": "occasions/thanksgiving/gobble.wav",
     "receipt-print": "occasions/thanksgiving/dinner-bell.wav",
   },
+  lunar: {
+    // The cloche's press is a paper envelope opening, and a small hand bell
+    // rings the check. No firecrackers: too loud for a phone in a quiet room.
+    knock: "occasions/lunar/envelope.wav",
+    "receipt-print": "occasions/lunar/hand-bell.wav",
+  },
   christmas: {
     // The cloche plays "knock" when pressed; under Christmas's it is sleigh
     // bells as the paper comes off. A music box for the one that got away,

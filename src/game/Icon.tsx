@@ -52,6 +52,18 @@ const PATHS = {
       <path d="M12 21v-9" />
     </>
   ),
+  // A paper lantern, for the days the diner dressed for Lunar New Year.
+  lantern: (
+    <>
+      <path d="M12 2.5v2.5" />
+      <path d="M9 5h6" />
+      <path d="M9 19h6" />
+      <path d="M9 5c-6 1.5-6 12.5 0 14" />
+      <path d="M15 5c6 1.5 6 12.5 0 14" />
+      <path d="M12 5v14" />
+      <path d="M12 19v2.5" />
+    </>
+  ),
   // A Christmas tree on its trunk, for the days the diner threw its staff party.
   tree: (
     <>

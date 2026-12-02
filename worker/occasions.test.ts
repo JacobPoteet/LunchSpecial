@@ -36,6 +36,10 @@ describe("parseSighting", () => {
     const wish = { ...ok, occasionId: "thanksgiving", playDay: "2026-11-26", moment: "wish" };
     expect(parseSighting(wish, thanksgiving, "2026-11-26")).toEqual({ sighting: wish });
     expect(parseSighting({ ...wish, moment: "knock" }, thanksgiving, "2026-11-26")).toEqual({ error: "Unknown moment" });
+    const lunar = [{ occasionId: "lunar" as const, startDate: "2027-02-05", endDate: "2027-02-08", isActive: true }];
+    const envelope = { ...ok, occasionId: "lunar", playDay: "2027-02-06", moment: "envelope" };
+    expect(parseSighting(envelope, lunar, "2027-02-06")).toEqual({ sighting: envelope });
+    expect(parseSighting({ ...envelope, moment: "wish" }, lunar, "2027-02-06")).toEqual({ error: "Unknown moment" });
     const christmas = [{ occasionId: "christmas" as const, startDate: "2026-12-22", endDate: "2026-12-26", isActive: true }];
     const gift = { ...ok, occasionId: "christmas", playDay: "2026-12-25", moment: "gift" };
     expect(parseSighting(gift, christmas, "2026-12-25")).toEqual({ sighting: gift });

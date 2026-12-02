@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 80">
+  <!-- AI-GENERATED PLACEHOLDER: replace with commissioned art. See ASSETS.md ("ai-envelope.svg"). -->
+  <!-- A plain red envelope taped to the menu: the corner piece in a year whose animal is not drawn yet. No lettering. -->
+  <rect x="6" y="6" width="52" height="70" rx="2.4" fill="#c8102e"/>
+  <rect x="9" y="9" width="46" height="64" rx="1.4" fill="none" stroke="#d9a521" stroke-width="1.4"/>
+  <path d="M6 8.4L32 26 58 8.4" fill="none" stroke="#8e0c1f" stroke-width="1.6"/>
+  <circle cx="32" cy="26" r="4.2" fill="#d9a521"/>
+  <circle cx="32" cy="26" r="2.4" fill="#ffd966"/>
+  <rect x="17" y="46" width="30" height="16" rx="1" fill="none" stroke="#d9a521" stroke-width="1"/>
+  <rect x="20" y="49" width="24" height="10" rx=".6" fill="none" stroke="#d9a521" stroke-width=".6"/>
+  <rect x="22" y="0" width="20" height="9" rx="1" fill="#f3ead2" opacity=".85" transform="rotate(-4 32 4.5)"/>
+</svg>

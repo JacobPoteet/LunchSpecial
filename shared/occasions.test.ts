@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  LUNAR_NEW_YEAR,
   OCCASIONS,
   OCCASION_IDS,
+  lunarAnimalNear,
+  zodiacOf,
   baselineFor,
   findOverlap,
   foldReach,
@@ -99,6 +102,45 @@ describe("suggested dates", () => {
     }
   });
 
+  it("Lunar New Year runs the eve and the first three days, from the year's own row", () => {
+    expect(suggestedDates("lunar", 2027)).toEqual({ start: "2027-02-05", end: "2027-02-08" });
+    expect(suggestedDates("lunar", 2033)).toEqual({ start: "2033-01-30", end: "2033-02-02" });
+    expect(nextSuggested("lunar", "2026-12-02")).toEqual({ start: "2027-02-05", end: "2027-02-08" });
+    // Past the table, the fixed pair still holds the whole possible season.
+    expect(suggestedDates("lunar", 2099)).toEqual({ start: "2099-01-20", end: "2099-02-22" });
+  });
+
+  it("every row of the lunar table is a real date inside the fixed fallback", () => {
+    const { from, to } = OCCASIONS.lunar.suggested;
+    for (const [year, md] of Object.entries(LUNAR_NEW_YEAR)) {
+      expect(Number.isNaN(Date.parse(`${year}-${md}`))).toBe(false);
+      const { start, end } = suggestedDates("lunar", Number(year));
+      expect(start >= `${year}-${from}` && end <= `${year}-${to}`).toBe(true);
+    }
+  });
+
+  it("the lunar table reaches at least five years past today, so a booking always has a suggestion", () => {
+    const last = Math.max(...Object.keys(LUNAR_NEW_YEAR).map(Number));
+    expect(last).toBeGreaterThanOrEqual(new Date().getUTCFullYear() + 5);
+  });
+});
+
+describe("the zodiac", () => {
+  it("names each year's animal", () => {
+    expect(zodiacOf(2026)).toBe("horse");
+    expect(zodiacOf(2027)).toBe("goat");
+    expect(zodiacOf(2028)).toBe("monkey");
+    expect(zodiacOf(2032)).toBe("rat");
+    expect(zodiacOf(2019)).toBe("pig");
+  });
+
+  it("dresses the eve and the days around it in the year being welcomed", () => {
+    expect(lunarAnimalNear("2027-02-05")).toBe("goat");
+    expect(lunarAnimalNear("2027-02-08")).toBe("goat");
+    // Under ?occasion=lunar in December, the coming year.
+    expect(lunarAnimalNear("2026-12-02")).toBe("goat");
+    expect(lunarAnimalNear("2060-02-01")).toBeNull();
+  });
   it("Christmas's window holds Christmas Eve and Christmas Day, every year", () => {
     for (let year = 2026; year <= 2045; year++) {
       const { start, end } = suggestedDates("christmas", year);

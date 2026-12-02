@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- AI-GENERATED PLACEHOLDER: replace with commissioned art. See ASSETS.md ("ai-peel.svg"). -->
+  <!-- A tangerine peeled and eaten, its skin opened flat like a flower: a spent guess on the punch card. -->
+  <g fill="#f2a24a" stroke="#b85c0c" stroke-width=".7" stroke-linejoin="round">
+    <path d="M12 12.4L8.2 4.6c2.4-1.2 5.2-1.2 7.6 0z"/>
+    <path d="M12 12.4l7.4-4.2c1.4 2.4 1.6 5.2.4 7.6z"/>
+    <path d="M12 12.4l4.6 7.4c-2.4 1.4-5.2 1.6-7.6.6z"/>
+    <path d="M12 12.4l-7.8 3.4c-1-2.6-.8-5.4.6-7.6z"/>
+  </g>
+  <circle cx="12" cy="12.4" r="2.2" fill="#fbe3c2" stroke="#b85c0c" stroke-width=".6"/>
+</svg>

@@ -8,7 +8,7 @@
 // New strings land here first. `/admin` stays English and has no entries.
 
 import type { PlayerErrorCode } from "../../errors";
-import type { OccasionId } from "../../occasions";
+import type { OccasionId, ZodiacAnimal } from "../../occasions";
 import type { Course, MatchLevel, Profile, Protein, Region, Spirit, Temperature } from "../../types";
 import { list, plural } from "../format";
 
@@ -329,6 +329,41 @@ const en = {
         thanks: "Thankful for regulars like you",
         fine: "No substitutions on the Special · Leftovers all weekend",
         barSub: "One drink. Four guesses. Then loosen your belt.",
+      },
+    },
+    lunar: {
+      /** Said on a calendar day that wore the costume. */
+      name: "Lunar New Year",
+      shareLine: "🧧 Lunar New Year at Lunch Special",
+      /** The cloche's label: under it is a red envelope. */
+      open: "Open the red envelope",
+      /** What the envelope holds, said and shown. One at random. */
+      notes: [
+        "A crisp new bill. Luck all year.",
+        "New money for a new year. Spend it on pie.",
+        "From the house: good health and a full plate.",
+      ],
+      /** Under the sign, with the year's animal. */
+      subYear: (year: string) => `Happy Lunar New Year · ${year}`,
+      years: {
+        rat: "Year of the Rat",
+        ox: "Year of the Ox",
+        tiger: "Year of the Tiger",
+        rabbit: "Year of the Rabbit",
+        dragon: "Year of the Dragon",
+        snake: "Year of the Snake",
+        horse: "Year of the Horse",
+        goat: "Year of the Goat",
+        monkey: "Year of the Monkey",
+        rooster: "Year of the Rooster",
+        dog: "Year of the Dog",
+        pig: "Year of the Pig",
+      } satisfies Record<ZodiacAnimal, string>,
+      copy: {
+        sub: "Happy Lunar New Year. Pull up a stool.",
+        thanks: "Luck to you this year",
+        fine: "No substitutions on the Special · Tết, Seollal, Spring Festival: all welcome",
+        barSub: "One drink. Four guesses. Toast the new year.",
       },
     },
     christmas: {
