@@ -40,6 +40,7 @@ const KITS: Record<OccasionId, () => Promise<OccasionKit>> = {
   halloween: () => import("./halloween").then((m) => m.default),
   thanksgiving: () => import("./thanksgiving").then((m) => m.default),
   lunar: () => import("./lunar").then((m) => m.default),
+  christmas: () => import("./christmas").then((m) => m.default),
 };
 
 /** What the page is wearing right now, outside React (a costume's `copy`). */

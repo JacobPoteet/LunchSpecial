@@ -39,6 +39,9 @@ describe("shareMessage", () => {
 🦃 Turkey Day at Lunch Special
 ${SHARE_URL}`);
     expect(shareMessage(GRID, en, "lunar")).toBe(`${GRID}\n🧧 Lunar New Year at Lunch Special\n${SHARE_URL}`);
+    expect(shareMessage(GRID, en, "christmas")).toBe(`${GRID}
+🎄 Christmas party at Lunch Special
+${SHARE_URL}`);
   });
 });
 

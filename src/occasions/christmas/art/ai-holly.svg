@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- AI-GENERATED PLACEHOLDER — replace with commissioned art. See ASSETS.md ("ai-holly.svg"). -->
+  <!-- A sprig of holly, two leaves and three berries: the pin on each clue ticket, the print on the bar's coasters. -->
+  <path d="M11 13 C8 13 6.6 10.6 3.4 11.2 L4.6 9.4 2.4 8.2 4.8 7.4 4.4 5.2 7 6.2 8.4 4.4 9.6 6.8 C11 8.6 11.6 10.8 11 13z" fill="#2f6b3e" stroke="#173a20" stroke-width=".6" stroke-linejoin="round"/>
+  <path d="M13 13 C16 13 17.4 10.6 20.6 11.2 L19.4 9.4 21.6 8.2 19.2 7.4 19.6 5.2 17 6.2 15.6 4.4 14.4 6.8 C13 8.6 12.4 10.8 13 13z" fill="#3a7d48" stroke="#173a20" stroke-width=".6" stroke-linejoin="round"/>
+  <circle cx="10.4" cy="15.4" r="2.2" fill="#c8283a" stroke="#7a1422" stroke-width=".5"/>
+  <circle cx="13.8" cy="15.6" r="2.2" fill="#c8283a" stroke="#7a1422" stroke-width=".5"/>
+  <circle cx="12.1" cy="18.4" r="2.2" fill="#c8283a" stroke="#7a1422" stroke-width=".5"/>
+  <circle cx="9.8" cy="14.7" r=".6" fill="#fff" opacity=".7"/>
+</svg>

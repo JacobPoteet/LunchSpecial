@@ -357,6 +357,19 @@ const es: Messages = {
         barSub: "Una bebida. Cuatro intentos. Brinda por el año nuevo.",
       },
     },
+    christmas: {
+      name: "Navidad",
+      shareLine: "🎄 Fiesta de Navidad en Lunch Special",
+      unwrap: "Abre el regalo del mostrador",
+      cane: "Un bastón de caramelo. De menta, invita la casa.",
+      ornament: "Una bola de cristal. Cuélgala en un buen sitio.",
+      copy: {
+        sub: "Horario de fiestas: abierto hasta que se acabe el ponche",
+        thanks: "Feliz Navidad de parte de todo el equipo",
+        fine: "Sin cambios en el Especial · Pastel de frutas solo por encargo",
+        barSub: "Una bebida. Cuatro intentos. A casa antes que Papá Noel.",
+      },
+    },
   } satisfies Record<OccasionId, { name: string; shareLine: string; copy: Record<string, string>; [costume: string]: unknown }>,
 
   // ---- Screens ------------------------------------------------------------------

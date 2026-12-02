@@ -141,6 +141,13 @@ describe("the zodiac", () => {
     expect(lunarAnimalNear("2026-12-02")).toBe("goat");
     expect(lunarAnimalNear("2060-02-01")).toBeNull();
   });
+  it("Christmas's window holds Christmas Eve and Christmas Day, every year", () => {
+    for (let year = 2026; year <= 2045; year++) {
+      const { start, end } = suggestedDates("christmas", year);
+      expect(start <= `${year}-12-24`).toBe(true);
+      expect(`${year}-12-25` <= end).toBe(true);
+    }
+  });
 });
 
 describe("secrets", () => {

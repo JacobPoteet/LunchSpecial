@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 72">
+  <!-- AI-GENERATED PLACEHOLDER — replace with commissioned art. See ASSETS.md ("ai-snowflake.svg"). -->
+  <!-- A kid's folded-paper snowflake, scissor-cut and taped up by the register: the menu card's corner. -->
+  <g transform="translate(32 40)">
+    <g id="arm" fill="#ffffff" stroke="#b9c6d0" stroke-width=".8" stroke-linejoin="round">
+      <path d="M-3 0 L-3 -22 L-6.5 -25 L0 -30 L6.5 -25 L3 -22 L3 0z"/>
+      <path d="M-2.4 -10 L-9 -15 L-7.6 -17 L-1.6 -13.6z M2.4 -10 L9 -15 L7.6 -17 L1.6 -13.6z"/>
+      <path d="M-2.2 -18 L-6 -21 L-5 -22.4 L-1.6 -20.6z M2.2 -18 L6 -21 L5 -22.4 L1.6 -20.6z"/>
+    </g>
+    <use href="#arm" transform="rotate(60)"/>
+    <use href="#arm" transform="rotate(120)"/>
+    <use href="#arm" transform="rotate(180)"/>
+    <use href="#arm" transform="rotate(240)"/>
+    <use href="#arm" transform="rotate(300)"/>
+    <circle r="5.4" fill="#ffffff" stroke="#b9c6d0" stroke-width=".8"/>
+    <path d="M0 -3 L2.6 1.6 L-2.6 1.6z" fill="#dbe4ea"/>
+  </g>
+  <rect x="21" y="2" width="22" height="10" rx="1" fill="#fff7dc" opacity=".72" stroke="#d9ccb0" stroke-width=".6" transform="rotate(5 32 7)"/>
+</svg>

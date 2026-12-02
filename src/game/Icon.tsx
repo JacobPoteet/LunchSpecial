@@ -64,6 +64,13 @@ const PATHS = {
       <path d="M12 19v2.5" />
     </>
   ),
+  // A Christmas tree on its trunk, for the days the diner threw its staff party.
+  tree: (
+    <>
+      <path d="M12 3l5 6h-2.5l4 5h-2.5l3.5 4.5h-15l3.5-4.5h-2.5l4-5h-2.5z" />
+      <path d="M12 18.5V21" />
+    </>
+  ),
   dice: (
     <>
       <rect x="4" y="4" width="16" height="16" rx="3" />

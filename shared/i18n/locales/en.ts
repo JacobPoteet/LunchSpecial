@@ -366,6 +366,22 @@ const en = {
         barSub: "One drink. Four guesses. Toast the new year.",
       },
     },
+    christmas: {
+      /** Said on a calendar day that wore the costume. */
+      name: "Christmas",
+      shareLine: "🎄 Christmas party at Lunch Special",
+      /** The cloche's label: under it is a wrapped present. */
+      unwrap: "Unwrap the gift on the counter",
+      /** What was in the box, said and shown. */
+      cane: "A candy cane. Peppermint, on the house.",
+      ornament: "A glass ornament. Hang it somewhere nice.",
+      copy: {
+        sub: "Holiday hours: open till the eggnog runs out",
+        thanks: "Merry Christmas from the whole crew",
+        fine: "No substitutions on the Special · Fruitcake by request only",
+        barSub: "One drink. Four guesses. Home before Santa.",
+      },
+    },
   } satisfies Record<OccasionId, { name: string; shareLine: string; copy: Record<string, string>; [costume: string]: unknown }>,
 
   // ---- Screens ------------------------------------------------------------------

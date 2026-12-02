@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- AI-GENERATED PLACEHOLDER — replace with commissioned art. See ASSETS.md ("ai-ornament-spent.svg"). -->
+  <!-- A bare hook and an empty cap, the bauble gone: a spent guess. -->
+  <path d="M12 1.4c1.6 0 2.2 1 1.6 1.8" stroke="#8c877d" stroke-width=".8" fill="none" stroke-linecap="round"/>
+  <rect x="9.6" y="2.4" width="4.8" height="3.4" rx=".8" fill="#a7a195" stroke="#6f6a60" stroke-width=".5"/>
+  <circle cx="12" cy="14" r="8.2" fill="none" stroke="#a7a195" stroke-width="1" stroke-dasharray="2 2.2"/>
+</svg>

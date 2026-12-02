@@ -124,6 +124,29 @@ diner's own palette. No lettering on any piece (a character drawn as
 decoration is easy to get wrong), no imitation-brush display face, and no food
 that could hint at a dish on the menu.
 
+### Christmas (`src/occasions/christmas/art/`)
+
+| File | What | Where | Size |
+|---|---|---|---|
+| `ai-ornament.svg` | A red glass bauble on a brass cap | The punch card's holes: a guess still in hand | 24×24 viewBox, drawn at 18px. Must read at 18px |
+| `ai-ornament-spent.svg` | A bare cap and a dashed outline where the bauble was | A spent guess on the punch card | 24×24, 18px |
+| `ai-holly.svg` | A sprig of holly, two leaves and three berries | The pin on each clue ticket; printed in the corner of the bar's coasters | 24×24, drawn at 18px and 22px |
+| `ai-snowflake.svg` | A kid's folded-paper snowflake, taped up | The menu card's top-right corner | 64×72, drawn at 50px |
+| `ai-gingerbread.svg` | A whole gingerbread man with icing | Beside "On the house!" on a win | 24×24, ~1.2em |
+| `ai-gingerbread-broken.svg` | A gingerbread man snapped in two | Beside the verdict on a loss | 24×24, ~1.2em |
+
+Drawn inline in `src/occasions/christmas/index.tsx` rather than as files,
+because they take a theme token or animate per part: the Santa hat and holly
+on the sign, the C7 bulbs and the ceramic tree in the room, the paper chain,
+the present and its candy cane or ornament under the cloche, and the strand
+that goes dark on the walk to the bar. The score card's tree is a pixel map in
+`src/occasions/christmas/pixels.ts`.
+
+**Style intent:** the staff party. The crew decorated the diner themselves
+with old C7 bulbs, a ceramic tree and a paper chain, in holly red, pine, gold
+and blue against the diner's own palette. The one hand-made thing on the card
+is a child's cut-paper snowflake.
+
 ## App icons (`public/icon-*.png`, `public/apple-touch-icon.png`)
 
 Generated from `public/favicon.svg` by `npm run assets -- icons`
