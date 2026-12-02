@@ -39,6 +39,7 @@ import type { OccasionKit } from "./kit";
 const KITS: Record<OccasionId, () => Promise<OccasionKit>> = {
   halloween: () => import("./halloween").then((m) => m.default),
   thanksgiving: () => import("./thanksgiving").then((m) => m.default),
+  christmas: () => import("./christmas").then((m) => m.default),
 };
 
 const CACHE_KEY = "lunch-special:occasions";

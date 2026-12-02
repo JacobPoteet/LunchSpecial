@@ -36,6 +36,10 @@ describe("parseSighting", () => {
     const wish = { ...ok, occasionId: "thanksgiving", playDay: "2026-11-26", moment: "wish" };
     expect(parseSighting(wish, thanksgiving, "2026-11-26")).toEqual({ sighting: wish });
     expect(parseSighting({ ...wish, moment: "knock" }, thanksgiving, "2026-11-26")).toEqual({ error: "Unknown moment" });
+    const christmas = [{ occasionId: "christmas" as const, startDate: "2026-12-22", endDate: "2026-12-26", isActive: true }];
+    const gift = { ...ok, occasionId: "christmas", playDay: "2026-12-25", moment: "gift" };
+    expect(parseSighting(gift, christmas, "2026-12-25")).toEqual({ sighting: gift });
+    expect(parseSighting({ ...gift, moment: "wish" }, christmas, "2026-12-25")).toEqual({ error: "Unknown moment" });
   });
 
   it("files an unknown surface as web, like every other beacon", () => {

@@ -22,7 +22,7 @@ import { rate, separated } from "./sample";
 import type { Surface } from "./types";
 
 /** Every occasion the code knows how to dress for. A closed set, like ROUND_KINDS. */
-export const OCCASION_IDS = ["halloween", "thanksgiving"] as const;
+export const OCCASION_IDS = ["halloween", "thanksgiving", "christmas"] as const;
 export type OccasionId = (typeof OCCASION_IDS)[number];
 
 export interface OccasionMeta {
@@ -64,6 +64,15 @@ export const OCCASIONS: Record<OccasionId, OccasionMeta> = {
     // (a Nov 28 Thanksgiving's Sunday is Dec 1).
     suggested: { from: "11-20", to: "12-01" },
     secret: { moment: "wish", label: "Pulled the wishbone" },
+  },
+  christmas: {
+    id: "christmas",
+    name: "Christmas",
+    billing: "Christmas party",
+    // A short run on purpose: the staff party takes the last days before the
+    // holiday, Christmas Day itself, and the day after to clear up.
+    suggested: { from: "12-22", to: "12-26" },
+    secret: { moment: "gift", label: "Unwrapped the gift" },
   },
 };
 
@@ -214,10 +223,11 @@ export type OccasionRoom = (typeof OCCASION_ROOMS)[number];
 /**
  * What a device did with it. `seen` is the costume on screen; the rest are
  * each costume's cloche secret (`OCCASIONS[id].secret`): `knock` is
- * Halloween's ghost (three knocks), `wish` is Thanksgiving's wishbone. A new
+ * Halloween's ghost (three knocks), `wish` is Thanksgiving's wishbone, `gift`
+ * is the present under Christmas's. A new
  * moment is a code change here.
  */
-export const OCCASION_MOMENTS = ["seen", "knock", "wish"] as const;
+export const OCCASION_MOMENTS = ["seen", "knock", "wish", "gift"] as const;
 export type OccasionMoment = (typeof OCCASION_MOMENTS)[number];
 
 /** What POST /api/occasions/seen carries. */
@@ -260,7 +270,7 @@ export interface OccasionReach {
   daily: { date: string; devices: number }[];
   /** Devices that saw it on two or more days of the run. */
   returned: number;
-  /** Devices that found the cloche's secret (the ghost, the wishbone). */
+  /** Devices that found the cloche's secret (the ghost, the wishbone, the gift). */
   found: number;
   /**
    * Devices that saw this run's costume AFTER it ended: a Leftover from one of

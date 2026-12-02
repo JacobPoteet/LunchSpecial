@@ -22,6 +22,7 @@ import { Icon, type IconName } from "./Icon";
 const OCCASION_MARK: Record<OccasionId, IconName> = {
   halloween: "pumpkin",
   thanksgiving: "leaf",
+  christmas: "tree",
 };
 import { occasionOn, type OccasionId } from "../../shared/occasions";
 import { useOccasion } from "../occasions/store";

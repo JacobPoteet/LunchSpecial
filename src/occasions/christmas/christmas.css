@@ -1,0 +1,711 @@
+/* Christmas: the staff party.
+ *
+ * Loaded with the costume (src/occasions/christmas/index.tsx), and every rule
+ * is scoped to `:root[data-occasion="christmas"]` or to the costume's own
+ * `xm-` elements, so the costume comes off the moment the attribute does.
+ *
+ * Two layers, as the others. The PALETTE is a token swap, and the smallest one
+ * yet: the everyday stock and ink stay, cherry deepens to holly red and teal
+ * turns pine. Pine is far darker than --hit (#2e7d4f) and only ever paints
+ * chrome, never a tile, so a green button is never mistaken for a match. The
+ * DECORATION is the crew's own: C7 bulbs at the windows, a ceramic tree, a
+ * paper chain, a cut-paper snowflake, the present under the cloche, tinsel on
+ * a win and the party's lights going off on the walk to the bar.
+ *
+ * Text pairs, WCAG AA 4.5, on the everyday card (its foot paints to about
+ * #ece0c2 under the sheen):
+ *
+ *   cherry (holly) / card foot   6.05    on-cherry / cherry      7.52
+ *   cherry / paper-bright        7.79    on-cherry / hover      10.2
+ *   teal (pine) / card foot      7.39    ink, ink-soft            unchanged
+ *
+ * --hit, --near and --miss do not move. Nothing here flashes: the bulbs and
+ * pegs fade down and up over 3.6s and more, and every keyframe is in the
+ * reduced-motion block at the bottom. `npm run a11y` scans both rooms in
+ * costume.
+ */
+
+/* The menu, reprinted for the party. The diner only: `:not([data-after-dark])`
+   because this selector would otherwise tie with After Dark's and, loading
+   later, repaint the bar's dark stock. */
+:root[data-occasion="christmas"]:not([data-after-dark]) {
+  --cherry: #9e1b2c;
+  --cherry-dark: #5e0f1a;
+  --cherry-hover: #7a1422;
+  --on-cherry: #fff8ee;
+  --teal: #1d4d36;
+  --teal-dark: #0f2a1d;
+}
+
+/* The costume's own colours, both rooms: art and decoration only, never text. */
+:root[data-occasion="christmas"] {
+  --xm-red: #d23a3a;
+  --xm-green: #3fa35a;
+  --xm-gold: #f2b630;
+  --xm-blue: #4a86e0;
+  --xm-paper-red: #c43a3a;
+  --xm-paper-green: #3d8a4e;
+  --xm-paper-gold: #e2b03a;
+  --xm-paper-blue: #4c78b8;
+  --xm-wire: #24351f;
+  --xm-pine: #2f6b3e;
+  --xm-pine-glaze: #4f9460;
+  --xm-holly-red: #c8283a;
+  --xm-fur: #fffaf2;
+}
+
+:root[data-occasion="christmas"][data-after-dark] {
+  --xm-wire: #5d6b52;
+}
+
+.xm-hue--red { --bulb: var(--xm-red); fill: var(--xm-red); }
+.xm-hue--green { --bulb: var(--xm-green); fill: var(--xm-green); }
+.xm-hue--gold { --bulb: var(--xm-gold); fill: var(--xm-gold); }
+.xm-hue--blue { --bulb: var(--xm-blue); fill: var(--xm-blue); }
+
+/* ---- the room ---- */
+
+.xm-room {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.xm-room--bar {
+  opacity: 0.6;
+}
+
+/* On a phone the margins are a few pixels wide and the sign spans the screen,
+   so the strands start below the marquee. */
+@media (max-width: 640px) {
+  .xm-strand {
+    mask-image: linear-gradient(transparent 0 240px, #000 300px);
+  }
+}
+
+.xm-strand {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+}
+
+.xm-strand--left {
+  left: 1.5%;
+}
+
+.xm-strand--right {
+  right: 1.5%;
+}
+
+.xm-strand__wire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--xm-wire);
+  stroke-width: 1.6;
+}
+
+/* An old C7 bulb: a fat cone on a dark socket, pointing down. */
+.xm-c7 {
+  position: absolute;
+  left: 50%;
+  width: 10px;
+  height: 15px;
+  margin-left: -5px;
+  border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+  border-top: 4px solid #1f2a1c;
+  background: var(--bulb);
+  box-shadow:
+    0 0 6px 1px var(--bulb),
+    0 0 18px 4px color-mix(in srgb, var(--bulb) 45%, transparent);
+  animation: xm-glow 3.6s ease-in-out infinite;
+}
+
+@keyframes xm-glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+    box-shadow: 0 0 3px 0 var(--bulb);
+  }
+}
+
+/* The ceramic tree by the register, in the lower-left window. Only where the
+   margin is wide enough to hold it clear of the card. */
+.xm-tree {
+  position: absolute;
+  left: 4%;
+  bottom: 3vh;
+  width: 96px;
+  height: 154px;
+  display: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+}
+
+@media (min-width: 1040px) {
+  .xm-tree {
+    display: block;
+  }
+}
+
+.xm-tree__star {
+  fill: var(--xm-gold);
+  filter: drop-shadow(0 0 3px var(--xm-gold));
+}
+
+.xm-tree__body {
+  fill: var(--xm-pine);
+}
+
+.xm-tree__glaze {
+  fill: none;
+  stroke: var(--xm-pine-glaze);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+
+.xm-tree__base {
+  fill: #e9e2cf;
+}
+
+/* Each plug-in peg glows up in turn and back down, one slow round. */
+.xm-peg {
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-width: 0.5;
+  opacity: 0.55;
+  animation: xm-peg 6s ease-in-out infinite;
+}
+
+@keyframes xm-peg {
+  0%,
+  100% {
+    opacity: 0.55;
+    filter: none;
+  }
+  20% {
+    opacity: 1;
+    filter: drop-shadow(0 0 2px var(--bulb));
+  }
+  45% {
+    opacity: 0.55;
+    filter: none;
+  }
+}
+
+/* ---- the sign ----
+   The everyday construction (a near-white core inside its halo), re-gassed
+   in holly red, with the line under it in pine. It glows up as the page opens
+   and then breathes, slowly, never a flicker. */
+:root[data-occasion="christmas"] .marquee__script {
+  color: #fff4f2;
+  text-shadow:
+    0 0 4px #fff8f6,
+    0 0 10px rgba(255, 90, 90, 1),
+    0 0 24px rgba(230, 50, 60, 0.85),
+    0 0 52px rgba(200, 30, 40, 0.6),
+    0 0 96px rgba(170, 20, 30, 0.38);
+}
+
+:root[data-occasion="christmas"] .marquee__sub {
+  color: #f2fff4;
+  text-shadow:
+    0 0 3px rgba(150, 255, 170, 0.9),
+    0 0 10px rgba(60, 180, 90, 0.8),
+    0 0 26px rgba(30, 130, 60, 0.55);
+}
+
+:root[data-occasion="christmas"] .marquee--bar .marquee__script {
+  color: #f4fff6;
+  text-shadow:
+    0 0 4px #ffffff,
+    0 0 11px rgba(110, 230, 140, 1),
+    0 0 26px rgba(60, 200, 100, 0.9),
+    0 0 56px rgba(30, 160, 70, 0.72),
+    0 0 104px rgba(20, 130, 50, 0.45);
+}
+
+.xm-sign {
+  position: relative;
+  display: inline-block;
+}
+
+.xm-sign__tube {
+  position: relative;
+  display: inline-block;
+  animation:
+    xm-warm-up 1.6s ease-out 0.15s both,
+    xm-breathe 6s ease-in-out 1.8s infinite alternate;
+}
+
+@keyframes xm-warm-up {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes xm-breathe {
+  to {
+    opacity: 0.88;
+  }
+}
+
+/* A Santa hat cocked on the first letter. Out of flow, so the sign stays
+   centred on its words; it sits above the letter's cap height and leans
+   left, clear of the second letter. */
+.xm-sign__hat {
+  position: absolute;
+  left: -0.22em;
+  top: -0.3em;
+  width: 0.62em;
+  height: 0.46em;
+  transform: rotate(-16deg);
+  overflow: visible;
+}
+
+.xm-hat__cap {
+  fill: #e8343c;
+  filter: drop-shadow(0 0 3px rgba(255, 80, 80, 0.8));
+}
+
+.xm-hat__fur {
+  fill: var(--xm-fur);
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.9));
+}
+
+/* Holly hung off the end of the sign, beside the last letter, never over it. */
+.xm-sign__holly {
+  position: absolute;
+  left: 100%;
+  top: 0.04em;
+  margin-left: 0.06em;
+  width: 0.46em;
+  height: 0.46em;
+  transform: rotate(12deg);
+  filter: drop-shadow(0 0 2px rgba(120, 255, 150, 0.6));
+}
+
+.xm-holly__leaf {
+  fill: #5fd07a;
+  stroke: #e9ffe9;
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+}
+
+.xm-holly__berry {
+  fill: #ff5a64;
+  stroke: #fff0f0;
+  stroke-width: 0.5;
+}
+
+/* ---- the card ---- */
+
+/* Room under the paper chain for the header. */
+:root[data-occasion="christmas"] .menu-card {
+  padding-top: 42px;
+}
+
+.xm-chain {
+  position: absolute;
+  top: -4px;
+  left: 10px;
+  right: 10px;
+  height: 36px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Each link hangs from the swag and swings a little. Alternate links are
+   seen edge-on, the way a real paper chain twists. */
+.xm-chain__hang {
+  position: absolute;
+  width: 16px;
+  height: 10px;
+  margin-left: -8px;
+  transform-origin: 50% 0;
+  animation: xm-sway 5s ease-in-out infinite alternate;
+}
+
+.xm-chain__link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 3px solid var(--xm-paper);
+  border-radius: 50%;
+  box-shadow: 0 1px 0 rgba(40, 20, 10, 0.2);
+}
+
+.xm-chain__link--flat {
+  width: 60%;
+  margin-left: 20%;
+  border-width: 3px 2px;
+}
+
+.xm-paper--red { --xm-paper: var(--xm-paper-red); }
+.xm-paper--green { --xm-paper: var(--xm-paper-green); }
+.xm-paper--gold { --xm-paper: var(--xm-paper-gold); }
+.xm-paper--blue { --xm-paper: var(--xm-paper-blue); }
+
+@keyframes xm-sway {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+
+/* A kid's cut-paper snowflake taped to the corner of the menu, over the end
+   of the chain and clear of every word: the sign-off's fine print runs the
+   full width of the card on a phone, so the corner it would share is this one. */
+.xm-snowflake {
+  position: absolute;
+  right: -4px;
+  top: -16px;
+  width: 50px;
+  height: 56px;
+  transform: rotate(-8deg);
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 1px 2px rgba(20, 30, 40, 0.3));
+}
+
+/* ---- the cloche ---- */
+
+.xm-cloche {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.xm-cloche__btn {
+  position: relative;
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.xm-cloche__img {
+  width: 54px;
+  height: 45px;
+  display: block;
+  /* Hinged at its left foot, so the lid tips away from the words beside it. */
+  transform-origin: 12% 92%;
+}
+
+.xm-cloche__btn--open .xm-cloche__img {
+  animation: xm-lid 2.8s ease-in-out both;
+}
+
+@keyframes xm-lid {
+  0% {
+    transform: none;
+  }
+  14%,
+  86% {
+    transform: translate(-4px, -8px) rotate(-32deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* The present rises out from under the lid; at 900ms (UNWRAP_MS in
+   index.tsx, 32% of the opening) the paper comes off and what was inside
+   stands in its place. */
+.xm-cloche__gift {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 26px;
+  height: 30px;
+  margin-left: -15px;
+  pointer-events: none;
+  animation: xm-rise 2.8s ease-in-out both;
+}
+
+.xm-cloche__present,
+.xm-cloche__prize {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 1px rgba(40, 20, 10, 0.8));
+}
+
+.xm-cloche__present {
+  animation: xm-unwrap 2.8s ease-out both;
+}
+
+.xm-cloche__prize {
+  animation: xm-reveal 2.8s ease-out both;
+}
+
+@keyframes xm-rise {
+  0% {
+    transform: translateY(12px) scale(0.6);
+    opacity: 0;
+  }
+  18%,
+  82% {
+    transform: translateY(-16px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(12px) scale(0.6);
+    opacity: 0;
+  }
+}
+
+@keyframes xm-unwrap {
+  0%,
+  31% {
+    opacity: 1;
+    transform: none;
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: scale(1.25) rotate(8deg);
+  }
+}
+
+@keyframes xm-reveal {
+  0%,
+  33% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  42%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.xm-present__box { fill: #c8283a; }
+.xm-present__lid { fill: #a81e2e; }
+.xm-present__ribbon { fill: none; stroke: var(--xm-gold); stroke-width: 2.4; }
+.xm-present__bow { fill: var(--xm-gold); stroke: #9c7414; stroke-width: 0.5; }
+
+.xm-cane__body,
+.xm-cane__stripe {
+  fill: none;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+}
+
+.xm-cane__body { stroke: #fffaf2; }
+.xm-cane__stripe { stroke: #d42a36; stroke-dasharray: 2.2 2.2; }
+
+.xm-bauble__hook { fill: none; stroke: #9a8f7a; stroke-width: 0.8; stroke-linecap: round; }
+.xm-bauble__cap { fill: #c99a2e; stroke: #7a5a14; stroke-width: 0.5; }
+.xm-bauble__glass { fill: #2f6fc4; stroke: #173b70; stroke-width: 0.6; }
+.xm-bauble__band { fill: none; stroke: var(--xm-gold); stroke-width: 1.2; }
+.xm-bauble__shine { fill: #ffffff; opacity: 0.55; }
+
+/* ---- the punch card ----
+   Holes become red baubles; a spent guess is the bare hook and cap. "4
+   guesses left" beside them is still what says it. */
+:root[data-occasion="christmas"] .tally__holes {
+  gap: 5px;
+}
+
+:root[data-occasion="christmas"] .tally__hole {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 50%;
+  background: url("./art/ai-ornament.svg") center / contain no-repeat;
+}
+
+:root[data-occasion="christmas"] .tally__hole--punched {
+  background-image: url("./art/ai-ornament-spent.svg");
+  box-shadow: none;
+}
+
+:root[data-occasion="christmas"] .tally--final .tally__hole:not(.tally__hole--punched) {
+  border: 0;
+}
+
+/* ---- clue tickets ----
+   The head bar is --cherry, so the palette turns it holly red. Pinned up
+   with a sprig of holly. */
+:root[data-occasion="christmas"] .ticket:not(.ticket--coaster)::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  background: url("./art/ai-holly.svg") center / contain no-repeat;
+}
+
+/* ---- the bar's coasters ----
+   Holly printed in the corner. The head keeps clear of it at 320px. */
+:root[data-occasion="christmas"] .ticket--coaster {
+  background:
+    url("./art/ai-holly.svg") right 10px top 10px / 22px 22px no-repeat,
+    color-mix(in srgb, var(--cherry) 6%, var(--paper));
+}
+
+:root[data-occasion="christmas"] .ticket--coaster .ticket__head {
+  padding-right: 36px;
+}
+
+/* ---- the win ---- */
+
+.xm-shower {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* A strip of tinsel, spinning as it falls. */
+.xm-shower__piece {
+  position: absolute;
+  top: -24px;
+  width: 4px;
+  height: 14px;
+  border-radius: 1px;
+  background: var(--xm-tinsel);
+  box-shadow: 0 0 4px color-mix(in srgb, var(--xm-tinsel) 60%, transparent);
+  animation: xm-shower-fall 2.4s cubic-bezier(0.35, 0.1, 0.6, 1) both;
+}
+
+.xm-tinsel--red { --xm-tinsel: #e0404a; }
+.xm-tinsel--green { --xm-tinsel: #4cbf6a; }
+.xm-tinsel--gold { --xm-tinsel: #f4c440; }
+.xm-tinsel--silver { --xm-tinsel: #d8dee4; }
+
+@keyframes xm-shower-fall {
+  from {
+    transform: translate(0, 0) rotate(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(var(--sway), 52vh) rotate(calc(var(--spin) / 2));
+  }
+  85% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(0, 105vh) rotate(var(--spin));
+    opacity: 0;
+  }
+}
+
+/* ---- the check ---- */
+
+.xm-verdict {
+  display: inline-block;
+  vertical-align: -0.2em;
+  margin-left: 0.35em;
+  width: 1.2em;
+  height: 1.2em;
+}
+
+/* ---- the walk to the bar ----
+   The party's lights across the top of the scrim go off one at a time, left
+   to right, each over a quarter second: a fade, never a flash. */
+.xm-closing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+}
+
+.xm-closing__wire {
+  position: absolute;
+  inset: 0 0 auto 0;
+  width: 100%;
+  height: 20px;
+  fill: none;
+  stroke: #3a4634;
+  stroke-width: 1.6;
+}
+
+.xm-c7--closing {
+  margin-left: -5px;
+  left: auto;
+  animation: xm-off 0.3s ease-in both;
+}
+
+@keyframes xm-off {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.2;
+    box-shadow: none;
+  }
+}
+
+/* ---- Discord's picture-in-picture tile ----
+   A corner of someone else's screen. The palette stays; nothing else has room. */
+:root[data-discord-layout="pip"] .xm-room,
+:root[data-discord-layout="pip"] .xm-chain,
+:root[data-discord-layout="pip"] .xm-snowflake,
+:root[data-discord-layout="pip"] .xm-shower {
+  display: none;
+}
+
+:root[data-discord-layout="pip"][data-occasion="christmas"] .menu-card {
+  padding-top: 8px;
+}
+
+/* ---- less motion ----
+   Every keyframe above. The costume still appears, at rest: the sign fully
+   lit, every bulb and peg on, the chain hanging still, the present shown
+   already open with what was inside. Tinsel on a win and the lights going off
+   on the walk are motion and nothing else, so they go. */
+@media (prefers-reduced-motion: reduce) {
+  .xm-c7,
+  .xm-peg,
+  .xm-sign__tube,
+  .xm-chain__hang,
+  .xm-cloche__img,
+  .xm-cloche__gift,
+  .xm-cloche__present,
+  .xm-cloche__prize {
+    animation: none !important;
+  }
+
+  .xm-peg {
+    opacity: 1;
+  }
+
+  .xm-cloche__btn--open .xm-cloche__img {
+    transform: translate(-4px, -8px) rotate(-32deg);
+  }
+
+  .xm-cloche__gift {
+    transform: translateY(-16px);
+  }
+
+  .xm-cloche__present {
+    opacity: 0;
+  }
+
+  .xm-shower,
+  .xm-closing {
+    display: none;
+  }
+}
