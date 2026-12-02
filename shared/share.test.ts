@@ -38,6 +38,9 @@ describe("shareMessage", () => {
     expect(shareMessage(GRID, en, "thanksgiving")).toBe(`${GRID}
 🦃 Turkey Day at Lunch Special
 ${SHARE_URL}`);
+    expect(shareMessage(GRID, en, "christmas")).toBe(`${GRID}
+🎄 Christmas party at Lunch Special
+${SHARE_URL}`);
   });
 });
 

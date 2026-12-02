@@ -317,6 +317,53 @@ const SCANS = [
       await page.waitForSelector(".tg-sign");
     },
   },
+  {
+    name: "Christmas: board after a miss (palette, sign, chain, baubles, cloche)",
+    async setup(page) {
+      await page.goto(`${BASE}/?special=${TARGET_SLUG}&occasion=christmas`, { waitUntil: "domcontentloaded" });
+      await page.waitForSelector(".xm-cloche__btn");
+      await guess(page, WRONG_GUESS);
+      await page.waitForSelector(".attr-tile--revealed");
+      await page.waitForSelector(".ticket");
+    },
+  },
+  {
+    // The gift unwrapped: the cloche's live region has spoken.
+    name: "Christmas: the gift unwrapped",
+    async setup(page) {
+      await page.click(".xm-cloche__btn");
+      await page.waitForSelector(".xm-cloche__prize");
+    },
+  },
+  {
+    // The palette swap reaches the check: holly-red share button and frame.
+    name: "Christmas: the check (holly palette, verdict art)",
+    async setup(page) {
+      await guess(page, "Ramen");
+      await page.waitForSelector(".modal--receipt");
+      await page.waitForSelector(".xm-verdict");
+    },
+  },
+  {
+    name: "Christmas: Kids' Menu pill (fourth miss, in costume)",
+    async setup(page) {
+      await page.goto(`${BASE}/?special=${TARGET_SLUG}&occasion=christmas`, { waitUntil: "domcontentloaded" });
+      await page.waitForSelector(".xm-cloche__btn");
+      await missFourTimes(page);
+    },
+  },
+  {
+    name: "Christmas: bar mid-round (green neon in costume, coaster)",
+    async setup(page) {
+      await page.goto(`${BASE}/?bar=1&handoff=1&nightcap=${TARGET_DRINK}&occasion=christmas`, {
+        waitUntil: "domcontentloaded",
+      });
+      await page.waitForSelector(BAR_INPUT);
+      await pour(page, WRONG_POUR);
+      await page.waitForSelector(".ticket--coaster");
+      await page.waitForSelector(".xm-sign");
+    },
+  },
   // Spanish (`?locale=es`), the first real second language. Longer words on
   // the same tiles, pills and tickets, so the states where the words are
   // tightest and the ones where the bar's palette meets them. A draft is

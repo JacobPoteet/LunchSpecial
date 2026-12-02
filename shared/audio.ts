@@ -395,6 +395,14 @@ export const OCCASION_SFX: { [K in OccasionId]?: Partial<Record<SfxName, string>
     "round-lost": "occasions/thanksgiving/gobble.wav",
     "receipt-print": "occasions/thanksgiving/dinner-bell.wav",
   },
+  christmas: {
+    // The cloche plays "knock" when pressed; under Christmas's it is sleigh
+    // bells as the paper comes off. A music box for the one that got away,
+    // and a jingle under the check.
+    knock: "occasions/christmas/sleigh-bells.wav",
+    "round-lost": "occasions/christmas/music-box.wav",
+    "receipt-print": "occasions/christmas/jingle.wav",
+  },
 };
 
 /**
