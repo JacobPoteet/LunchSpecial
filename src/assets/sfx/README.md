@@ -38,6 +38,11 @@ instead, and the mix (gain, duck) stays the registry's.
 | `occasions/halloween/thunder.wav` | the one lightning flash in the walk to the bar |
 | `occasions/halloween/theremin.wav` | out of guesses, in place of `round-lost.wav` |
 | `occasions/halloween/organ-chord.wav` | the check printing, in place of `receipt-print.wav` |
+| `occasions/thanksgiving/snap.wav` | the wishbone snapping under the cloche |
+| `occasions/thanksgiving/gobble.wav` | out of guesses, in place of `round-lost.wav` |
+| `occasions/thanksgiving/dinner-bell.wav` | the check printing, in place of `receipt-print.wav` |
+| `occasions/lunar/envelope.wav` | a paper envelope opening under the cloche |
+| `occasions/lunar/hand-bell.wav` | the check printing, in place of `receipt-print.wav` |
 
 `knock` and `thunder` have no everyday file on purpose: outside their occasion
 nothing knocks or thunders.
