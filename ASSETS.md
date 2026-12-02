@@ -97,6 +97,33 @@ a pixel map in `src/occasions/thanksgiving/pixels.ts`.
 (rust, squash gold, cranberry, olive) against the diner's own palette, and the
 one hand-made thing in the room is a child's drawing.
 
+### Lunar New Year (`src/occasions/lunar/art/`)
+
+| File | What | Where | Size |
+|---|---|---|---|
+| `ai-tangerine.svg` | A tangerine with its leaf | The punch card's holes: a guess still in hand; beside the verdict on a loss | 24×24 viewBox, drawn at 18px and ~1.2em. Must read at 18px |
+| `ai-peel.svg` | A tangerine's peel opened flat | A spent guess on the punch card | 24×24, drawn at 18px |
+| `ai-lantern.svg` | A round red paper lantern, gold caps and tassel | The pin on each clue ticket; printed in the corner of the bar's coasters | 24×24, drawn at 16px and 22px |
+| `ai-envelope-open.svg` | A red envelope opened, a new bill standing out of it | Beside "On the house!" on a win | 24×24, ~1.2em |
+| `ai-envelope-goat.svg` | A red envelope taped up, a gold goat printed on it | The menu card's top-right corner in a Goat year (2027) | 64×80, drawn at 44px |
+| `ai-envelope.svg` | The same envelope with no animal | The corner in a year whose animal has no file yet | 64×80, drawn at 44px |
+
+A new year's animal is a new `ai-envelope-<animal>.svg` and one line in
+`ANIMAL_ART` in `src/occasions/lunar/index.tsx`. The year table and the animal
+for each year are in `shared/occasions.ts` (`LUNAR_NEW_YEAR`).
+
+Drawn inline in `src/occasions/lunar/index.tsx` rather than as files, because
+they take a theme token: the lanterns (in the windows, on the sign, across the
+card, coming on during the walk to the bar), the cloche's envelope and the red
+and gold paper over a win. The score card's envelope is a pixel map in
+`src/occasions/lunar/pixels.ts`.
+
+**Style intent:** the diner hung with lanterns for the new year, kept to what
+Chinese, Korean and Vietnamese New Year share. Lacquer red and gold against the
+diner's own palette. No lettering on any piece (a character drawn as
+decoration is easy to get wrong), no imitation-brush display face, and no food
+that could hint at a dish on the menu.
+
 ## App icons (`public/icon-*.png`, `public/apple-touch-icon.png`)
 
 Generated from `public/favicon.svg` by `npm run assets -- icons`

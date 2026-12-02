@@ -39,7 +39,11 @@ import type { OccasionKit } from "./kit";
 const KITS: Record<OccasionId, () => Promise<OccasionKit>> = {
   halloween: () => import("./halloween").then((m) => m.default),
   thanksgiving: () => import("./thanksgiving").then((m) => m.default),
+  lunar: () => import("./lunar").then((m) => m.default),
 };
+
+/** What the page is wearing right now, outside React (a costume's `copy`). */
+export const currentOccasion = (): OccasionState => state;
 
 const CACHE_KEY = "lunch-special:occasions";
 
@@ -78,6 +82,8 @@ export interface OccasionState {
   kit: OccasionKit | null;
   /** Every booking, for anything that marks other days (the Leftovers calendar). */
   bookings: OccasionBooking[];
+  /** The round's own day the costume is worn for, for a costume that changes by year. */
+  day: string | null;
 }
 
 const override = readOverride();
@@ -90,7 +96,7 @@ let fresh = false;
 /** Sightings already sent this page load. The Worker dedupes per day as well. */
 const sent = new Set<string>();
 let kits = new Map<OccasionId, OccasionKit>();
-let state: OccasionState = { id: null, kit: null, bookings };
+let state: OccasionState = { id: null, kit: null, bookings, day: null };
 const listeners = new Set<() => void>();
 let fetched = false;
 
@@ -103,8 +109,8 @@ export function occasionFor(d: string, list: readonly OccasionBooking[] = bookin
 
 function publish(): void {
   const id = day ? occasionFor(day) : null;
-  const next: OccasionState = { id, kit: id ? (kits.get(id) ?? null) : null, bookings };
-  if (next.id === state.id && next.kit === state.kit && next.bookings === state.bookings) return;
+  const next: OccasionState = { id, kit: id ? (kits.get(id) ?? null) : null, bookings, day };
+  if (next.id === state.id && next.kit === state.kit && next.bookings === state.bookings && next.day === state.day) return;
   state = next;
   if (id) document.documentElement.dataset.occasion = id;
   else delete document.documentElement.dataset.occasion;

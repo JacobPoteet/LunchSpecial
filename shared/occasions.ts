@@ -22,7 +22,7 @@ import { rate, separated } from "./sample";
 import type { Surface } from "./types";
 
 /** Every occasion the code knows how to dress for. A closed set, like ROUND_KINDS. */
-export const OCCASION_IDS = ["halloween", "thanksgiving"] as const;
+export const OCCASION_IDS = ["halloween", "thanksgiving", "lunar"] as const;
 export type OccasionId = (typeof OCCASION_IDS)[number];
 
 export interface OccasionMeta {
@@ -34,14 +34,67 @@ export interface OccasionMeta {
   /**
    * The dates it usually runs, MM-DD, both ends inclusive. Only a suggestion:
    * it prefills the booking form and flags an unbooked season. Nothing runs
-   * off it.
+   * off it. `byYear` overrides it for a holiday that moves (Lunar New Year).
    */
-  suggested: { from: string; to: string };
+  suggested: { from: string; to: string; byYear?: Record<number, { from: string; to: string }> };
   /**
    * The cloche's secret: the moment a device sends when it finds it, and what
    * the Events page calls the devices that did.
    */
   secret: { moment: Exclude<OccasionMoment, "seen">; label: string };
+}
+
+/** The twelve animals of the zodiac, in order from the Rat. */
+export const ZODIAC = ["rat", "ox", "tiger", "rabbit", "dragon", "snake", "horse", "goat", "monkey", "rooster", "dog", "pig"] as const;
+export type ZodiacAnimal = (typeof ZODIAC)[number];
+
+/**
+ * Lunar New Year's Day, by year (Hong Kong Observatory calendars; China,
+ * Korea and Vietnam share it in these years). The animal follows from the
+ * year: 2027 is the Goat, and the cycle repeats every 12 (2020 was the Rat).
+ * Vietnam's Tết names the Ox a buffalo and the Rabbit a cat; the costume uses
+ * the shared names. Add a row when the table runs short; a test says when.
+ */
+export const LUNAR_NEW_YEAR: Record<number, string> = {
+  2026: "02-17",
+  2027: "02-06",
+  2028: "01-26",
+  2029: "02-13",
+  2030: "02-03",
+  2031: "01-23",
+  2032: "02-11",
+  2033: "01-31",
+  2034: "02-19",
+  2035: "02-08",
+  2036: "01-28",
+};
+
+export function zodiacOf(year: number): ZodiacAnimal {
+  return ZODIAC[(((year - 2020) % 12) + 12) % 12];
+}
+
+/** The eve through the third day, as MM-DD, for every year in the table. */
+function lunarRuns(): Record<number, { from: string; to: string }> {
+  const out: Record<number, { from: string; to: string }> = {};
+  for (const [year, md] of Object.entries(LUNAR_NEW_YEAR)) {
+    const day = `${year}-${md}`;
+    out[Number(year)] = { from: shiftDay(day, -1).slice(5), to: shiftDay(day, 2).slice(5) };
+  }
+  return out;
+}
+
+/**
+ * The animal of the new year nearest `day`: on the eve and the days around it,
+ * the year being welcomed. Null off the end of the table.
+ */
+export function lunarAnimalNear(day: string): ZodiacAnimal | null {
+  let best: { year: number; gap: number } | null = null;
+  for (const [year, md] of Object.entries(LUNAR_NEW_YEAR)) {
+    const gap = Math.abs(Date.parse(`${year}-${md}T00:00:00Z`) - Date.parse(`${day}T00:00:00Z`));
+    if (!best || gap < best.gap) best = { year: Number(year), gap };
+  }
+  // A day more than half a year from every row is past the table's reach.
+  return best && best.gap <= 183 * 86_400_000 ? zodiacOf(best.year) : null;
 }
 
 // The player's words for an occasion (its share line, the costume's copy) live
@@ -64,6 +117,17 @@ export const OCCASIONS: Record<OccasionId, OccasionMeta> = {
     // (a Nov 28 Thanksgiving's Sunday is Dec 1).
     suggested: { from: "11-20", to: "12-01" },
     secret: { moment: "wish", label: "Pulled the wishbone" },
+  },
+  lunar: {
+    id: "lunar",
+    name: "Lunar New Year",
+    billing: "Red envelopes",
+    // The date moves with the moon, so each year's run comes from
+    // LUNAR_NEW_YEAR: the eve and the first three days. The fixed pair only
+    // covers a year past the table, and holds every eve-to-third-day the
+    // holiday can have (New Year's Day falls Jan 21 to Feb 20).
+    suggested: { from: "01-20", to: "02-22", byYear: lunarRuns() },
+    secret: { moment: "envelope", label: "Opened the envelope" },
   },
 };
 
@@ -102,7 +166,7 @@ const overlaps = (a: Span, b: Span) => a.start <= b.end && b.start <= a.end;
 
 /** The suggested dates as they fall in `year`. A wrap past Dec 31 ends the year after. */
 export function suggestedDates(id: OccasionId, year: number): Span {
-  const { from, to } = OCCASIONS[id].suggested;
+  const { from, to } = OCCASIONS[id].suggested.byYear?.[year] ?? OCCASIONS[id].suggested;
   return { start: `${year}-${from}`, end: `${from <= to ? year : year + 1}-${to}` };
 }
 
@@ -214,10 +278,11 @@ export type OccasionRoom = (typeof OCCASION_ROOMS)[number];
 /**
  * What a device did with it. `seen` is the costume on screen; the rest are
  * each costume's cloche secret (`OCCASIONS[id].secret`): `knock` is
- * Halloween's ghost (three knocks), `wish` is Thanksgiving's wishbone. A new
- * moment is a code change here.
+ * Halloween's ghost (three knocks), `wish` is Thanksgiving's wishbone,
+ * `envelope` is Lunar New Year's red envelope. A new moment is a code change
+ * here.
  */
-export const OCCASION_MOMENTS = ["seen", "knock", "wish"] as const;
+export const OCCASION_MOMENTS = ["seen", "knock", "wish", "envelope"] as const;
 export type OccasionMoment = (typeof OCCASION_MOMENTS)[number];
 
 /** What POST /api/occasions/seen carries. */

@@ -326,6 +326,37 @@ const es: Messages = {
         barSub: "Una bebida. Cuatro intentos. Luego, aflójate el cinturón.",
       },
     },
+    lunar: {
+      name: "Año Nuevo Lunar",
+      shareLine: "🧧 Año Nuevo Lunar en Lunch Special",
+      open: "Abre el sobre rojo",
+      notes: [
+        "Un billete nuevecito. Suerte todo el año.",
+        "Dinero nuevo para un año nuevo. Gástalo en pastel.",
+        "De parte de la casa: salud y el plato lleno.",
+      ],
+      subYear: (year: string) => `Feliz Año Nuevo Lunar · ${year}`,
+      years: {
+        rat: "Año de la Rata",
+        ox: "Año del Buey",
+        tiger: "Año del Tigre",
+        rabbit: "Año del Conejo",
+        dragon: "Año del Dragón",
+        snake: "Año de la Serpiente",
+        horse: "Año del Caballo",
+        goat: "Año de la Cabra",
+        monkey: "Año del Mono",
+        rooster: "Año del Gallo",
+        dog: "Año del Perro",
+        pig: "Año del Cerdo",
+      },
+      copy: {
+        sub: "Feliz Año Nuevo Lunar. Siéntate en la barra.",
+        thanks: "Suerte para ti este año",
+        fine: "Sin cambios en el Especial · Tết, Seollal, Fiesta de la Primavera: todos bienvenidos",
+        barSub: "Una bebida. Cuatro intentos. Brinda por el año nuevo.",
+      },
+    },
   } satisfies Record<OccasionId, { name: string; shareLine: string; copy: Record<string, string>; [costume: string]: unknown }>,
 
   // ---- Screens ------------------------------------------------------------------

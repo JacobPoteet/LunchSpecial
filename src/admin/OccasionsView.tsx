@@ -17,6 +17,7 @@ import {
   OCCASIONS,
   nextSuggested,
   shareVerdict,
+  suggestedDates,
   type AdminOccasion,
   type AdminOccasions,
   type OccasionBooking,
@@ -220,7 +221,9 @@ function Editor({
   const set = <K extends keyof OccasionBooking>(key: K, value: OccasionBooking[K]) => setForm((f) => ({ ...f, [key]: value }));
 
   const problem = form.endDate < form.startDate ? "The end date is before the start date." : null;
-  const suggested = OCCASIONS[form.occasionId].suggested;
+  // The year the form is booking, so a holiday that moves (Lunar New Year)
+  // shows that year's dates. No year yet reads the fixed pair.
+  const suggested = suggestedDates(form.occasionId, Number(form.startDate.slice(0, 4)) || 0);
 
   const save = async () => {
     if (problem) return;
@@ -259,7 +262,7 @@ function Editor({
             ))}
           </select>
           <p className="field-hint">
-            Usually {suggested.from.replace("-", "/")} – {suggested.to.replace("-", "/")}.
+            Usually {shortDate(suggested.start)} – {shortDate(suggested.end)}.
           </p>
         </div>
 

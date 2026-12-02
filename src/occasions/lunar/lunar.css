@@ -1,0 +1,625 @@
+/* Lunar New Year: red envelopes.
+ *
+ * Loaded with the costume (src/occasions/lunar/index.tsx), and every rule is
+ * scoped to `:root[data-occasion="lunar"]` or to the costume's own `lny-`
+ * elements, so the costume comes off the moment the attribute does.
+ *
+ * Two layers, as the others. The PALETTE is a token swap, and a light one: the
+ * diner is already cherry and cream, so the menu is reprinted in lacquer red on
+ * a warmer stock, with jade where it uses teal. The bar keeps its dark stock
+ * and its neon goes gold. The DECORATION is the costume's own: lanterns in the
+ * windows and across the card, a red envelope taped to the corner, the
+ * cloche's envelope, red and gold paper on a win, lanterns coming on during
+ * the walk to the bar.
+ *
+ * Every pair below was measured on the PAINTED surface (the card's sheen
+ * darkens its foot to about #eddcbc), WCAG AA 4.5 for text:
+ *
+ *   ink / card foot        12.2     on-cherry / cherry      6.74
+ *   ink-soft / card foot    6.85    on-cherry / hover       9.25
+ *   cherry / card foot      5.27    teal (jade) / foot      5.97
+ *   mustard-ink / foot      5.23    hit-ink / hit-soft      5.56 (unchanged)
+ *
+ * Gold never carries a word on the cream stock (it would fail); it is art
+ * only. --hit, --near and --miss do not move. Nothing here flashes; every loop
+ * is slow and every keyframe is in the reduced-motion block at the bottom.
+ * `npm run a11y` scans both rooms in costume.
+ */
+
+/* The menu, reprinted for the new year. The diner only: `:not([data-after-dark])`
+   because this selector would otherwise tie with After Dark's and, loading
+   later, repaint the bar's dark stock. */
+:root[data-occasion="lunar"]:not([data-after-dark]) {
+  --paper: #fbf1dc;
+  --paper-bright: #fffaf0;
+  --paper-edge: #dcc08e;
+  --ink: #2a1c18;
+  --ink-soft: #5a4238;
+  --cherry: #b0121f;
+  --cherry-dark: #730a14;
+  --cherry-hover: #8a0d18;
+  --on-cherry: #fff8ec;
+  --teal: #1d5a48;
+  --teal-dark: #103a2e;
+  --mustard-ink: #7a5008;
+  --paper-sheen: linear-gradient(rgba(255, 246, 225, 0.32), rgba(190, 120, 60, 0.1));
+  --paper-stipple: rgba(140, 40, 30, 0.06);
+  --row-fill: rgba(255, 250, 238, 0.65);
+}
+
+/* The costume's own colours, both rooms: art and decoration only, never text. */
+:root[data-occasion="lunar"] {
+  --lny-red: #c8102e;
+  --lny-red-deep: #8e0c1f;
+  --lny-gold: #d9a521;
+  --lny-gold-bright: #ffd966;
+  --lny-cord: #7a5a1c;
+  --lny-glow: rgba(255, 120, 60, 0.75);
+}
+
+/* The bar keeps After Dark's dark stock and re-tubes the neon pink in gold.
+   On --paper #1d1714: cherry 11.5, hover 13.7; --on-cherry on cherry 11.5. */
+:root[data-occasion="lunar"][data-after-dark] {
+  --cherry: #ffc857;
+  --cherry-dark: #b8860b;
+  --cherry-hover: #ffe08a;
+  --lny-cord: #b39470;
+}
+
+/* ---- the lantern (sign, windows, card, the walk) ---- */
+.lny-lantern__cord {
+  stroke: var(--lny-cord);
+  stroke-width: 1;
+  fill: none;
+}
+
+.lny-lantern__cap {
+  fill: var(--lny-gold);
+}
+
+.lny-lantern__body {
+  fill: var(--lny-red);
+}
+
+.lny-lantern__rib {
+  fill: none;
+  stroke: var(--lny-red-deep);
+  stroke-width: 0.8;
+}
+
+.lny-lantern__tassel {
+  fill: none;
+  stroke: var(--lny-gold);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+
+/* ---- the room ----
+   A warm room: the vignette turned from teal to a low red, as if lit by the
+   lanterns in the windows. */
+:root[data-occasion="lunar"] .scene:not(.scene--bar)::after {
+  background: radial-gradient(
+    ellipse 120% 90% at 50% 32%,
+    rgba(80, 10, 10, 0) 35%,
+    rgba(70, 12, 14, 0.42) 75%,
+    rgba(36, 6, 8, 0.7) 100%
+  );
+}
+
+/* Lanterns in the windows, hung from the top of the room on cords of their own
+   length. Fixed in the negative-z band with the backdrop: over it, under the
+   card and everything that reads, and kept to the outer margins (index.tsx
+   places them) so none hangs behind the sign. */
+.lny-window {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* On a phone the margins are a few pixels wide and the sign spans the screen,
+   so the windows go bare; the string across the card carries the lanterns. */
+@media (max-width: 640px) {
+  .lny-window {
+    display: none;
+  }
+}
+
+.lny-window__hang {
+  position: absolute;
+  top: 0;
+  width: var(--size);
+  height: calc(var(--drop) + var(--size) * 1.25);
+  transform-origin: 50% 0;
+  animation: lny-sway 5.4s ease-in-out infinite alternate;
+}
+
+/* The cord, from the ceiling down to the lantern. */
+.lny-window__hang::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: var(--drop);
+  background: var(--lny-cord);
+}
+
+.lny-window__lantern {
+  position: absolute;
+  left: 0;
+  top: var(--drop);
+  width: 100%;
+  height: calc(var(--size) * 1.25);
+  filter: drop-shadow(0 0 6px var(--lny-glow));
+}
+
+.lny-window--bar .lny-window__lantern {
+  filter: drop-shadow(0 0 4px var(--lny-glow)) drop-shadow(0 0 14px rgba(255, 90, 40, 0.55));
+}
+
+@keyframes lny-sway {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+/* ---- the sign ----
+   Re-tubed in gold, with a red halo on the line under it. Same construction
+   as the everyday sign (a near-white core inside its halo); it glows up as the
+   page opens, then stays lit. */
+:root[data-occasion="lunar"] .marquee__script {
+  color: #fff7e0;
+  text-shadow:
+    0 0 4px #fffbea,
+    0 0 10px rgba(255, 210, 90, 1),
+    0 0 24px rgba(240, 180, 50, 0.85),
+    0 0 52px rgba(220, 150, 30, 0.6),
+    0 0 96px rgba(200, 120, 20, 0.38);
+}
+
+:root[data-occasion="lunar"] .marquee__sub {
+  color: #fff3ea;
+  text-shadow:
+    0 0 3px rgba(255, 150, 150, 0.9),
+    0 0 10px rgba(220, 40, 50, 0.8),
+    0 0 26px rgba(180, 20, 30, 0.55);
+}
+
+:root[data-occasion="lunar"] .marquee--bar .marquee__script {
+  color: #fffaea;
+  text-shadow:
+    0 0 4px #ffffff,
+    0 0 11px rgba(255, 210, 90, 1),
+    0 0 26px rgba(240, 180, 50, 0.9),
+    0 0 56px rgba(220, 150, 30, 0.72),
+    0 0 104px rgba(200, 120, 20, 0.45);
+}
+
+.lny-sign {
+  position: relative;
+  display: inline-block;
+}
+
+.lny-sign__tube {
+  position: relative;
+  display: inline-block;
+  animation: lny-glow-up 1.6s ease-out 0.15s both;
+}
+
+@keyframes lny-glow-up {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* A lantern hung off the end of the sign, beside the last letter and never
+   over it. Out of flow, so the sign stays centred on its words. */
+.lny-sign__hang {
+  position: absolute;
+  left: 100%;
+  top: -0.1em;
+  margin-left: 0.06em;
+  width: 0.4em;
+  height: 0.5em;
+  transform-origin: 50% 0;
+  animation: lny-sway 4.8s ease-in-out infinite alternate;
+}
+
+.lny-sign__lantern {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 2px rgba(255, 200, 80, 0.9)) drop-shadow(0 0 7px rgba(230, 60, 40, 0.7));
+}
+
+/* ---- the card ---- */
+
+/* Room under the lantern string for the header. */
+:root[data-occasion="lunar"] .menu-card {
+  padding-top: 48px;
+}
+
+.lny-string {
+  position: absolute;
+  top: -6px;
+  left: 10px;
+  right: 10px;
+  height: 46px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.lny-string__cord {
+  position: absolute;
+  inset: 0 0 auto 0;
+  width: 100%;
+  height: 26px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--lny-cord);
+  stroke-width: 1.2;
+}
+
+.lny-string__hang {
+  position: absolute;
+  width: 16px;
+  height: 20px;
+  margin-left: -8px;
+  transform-origin: 50% 0;
+  animation: lny-sway 4.6s ease-in-out infinite alternate;
+}
+
+.lny-string__lantern {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1px 0 rgba(60, 10, 10, 0.25));
+}
+
+/* A red envelope taped to the corner of the menu, over the end of the string
+   and clear of every word: the sign-off's fine print runs the full width of
+   the card on a phone, so the corner it would share is this one. */
+.lny-corner {
+  position: absolute;
+  right: -2px;
+  top: -16px;
+  width: 44px;
+  height: 55px;
+  transform: rotate(7deg);
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 1px 2px rgba(40, 10, 5, 0.3));
+}
+
+/* ---- the cloche ---- */
+
+.lny-cloche {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.lny-cloche__btn {
+  position: relative;
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.lny-cloche__img {
+  width: 54px;
+  height: 45px;
+  display: block;
+  /* Hinged at its left foot, so the lid tips away from the words beside it. */
+  transform-origin: 12% 92%;
+}
+
+.lny-cloche__btn--open .lny-cloche__img {
+  animation: lny-lid 3.2s ease-in-out both;
+}
+
+@keyframes lny-lid {
+  0% {
+    transform: none;
+  }
+  12%,
+  88% {
+    transform: translate(-4px, -8px) rotate(-32deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* The envelope rises from under the lid, the flap folds back at 700ms
+   (FLAP_MS in index.tsx), and the bill comes up out of it. */
+.lny-cloche__envelope {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: 24px;
+  height: 32px;
+  margin-left: -14px;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 0 1px rgba(80, 10, 10, 0.8));
+  animation: lny-rise 3.2s ease-in-out both;
+}
+
+@keyframes lny-rise {
+  0% {
+    transform: translateY(12px) scale(0.6);
+    opacity: 0;
+  }
+  16%,
+  84% {
+    transform: translateY(-14px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(12px) scale(0.6);
+    opacity: 0;
+  }
+}
+
+.lny-envelope__body {
+  fill: var(--lny-red);
+}
+
+.lny-envelope__rim {
+  fill: none;
+  stroke: var(--lny-gold);
+  stroke-width: 0.7;
+}
+
+.lny-envelope__seal {
+  fill: var(--lny-gold);
+}
+
+.lny-envelope__flap {
+  fill: var(--lny-red-deep);
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: lny-flap 3.2s ease-out both;
+}
+
+.lny-envelope__bill rect:first-child {
+  fill: #e9f0dc;
+  stroke: #6f8a5a;
+  stroke-width: 0.5;
+}
+
+.lny-envelope__print {
+  fill: none;
+  stroke: #6f8a5a;
+  stroke-width: 0.5;
+}
+
+.lny-envelope__bill {
+  animation: lny-bill 3.2s ease-out both;
+}
+
+@keyframes lny-flap {
+  0%,
+  20% {
+    transform: none;
+  }
+  28%,
+  100% {
+    transform: scaleY(-1);
+  }
+}
+
+@keyframes lny-bill {
+  0%,
+  26% {
+    transform: translateY(4px);
+  }
+  40%,
+  100% {
+    transform: translateY(-9px);
+  }
+}
+
+/* ---- the punch card ----
+   Holes become tangerines; a spent guess is the peel. "4 guesses left" beside
+   them is still what says it. */
+:root[data-occasion="lunar"] .tally__holes {
+  gap: 5px;
+}
+
+:root[data-occasion="lunar"] .tally__hole {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 50%;
+  background: url("./art/ai-tangerine.svg") center / contain no-repeat;
+}
+
+:root[data-occasion="lunar"] .tally__hole--punched {
+  background-image: url("./art/ai-peel.svg");
+  box-shadow: none;
+}
+
+:root[data-occasion="lunar"] .tally--final .tally__hole:not(.tally__hole--punched) {
+  border: 0;
+}
+
+/* ---- clue tickets ----
+   The head bar is --cherry, so the palette turns it lacquer red. Pinned up
+   with a small lantern. */
+:root[data-occasion="lunar"] .ticket:not(.ticket--coaster)::after {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  background: url("./art/ai-lantern.svg") center / contain no-repeat;
+}
+
+/* ---- the bar's coasters ----
+   A lantern printed in the corner. The head keeps clear of it at 320px. */
+:root[data-occasion="lunar"] .ticket--coaster {
+  background:
+    url("./art/ai-lantern.svg") right 10px top 10px / 22px 22px no-repeat,
+    color-mix(in srgb, var(--cherry) 6%, var(--paper));
+}
+
+:root[data-occasion="lunar"] .ticket--coaster .ticket__head {
+  padding-right: 36px;
+}
+
+/* ---- the win ---- */
+
+.lny-shower {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.lny-shower__piece {
+  position: absolute;
+  top: -24px;
+  border-radius: 1px;
+  animation: lny-shower-fall 2.4s cubic-bezier(0.35, 0.1, 0.6, 1) both;
+}
+
+.lny-shower__piece--red {
+  background: var(--lny-red);
+}
+
+.lny-shower__piece--gold {
+  background: var(--lny-gold);
+}
+
+@keyframes lny-shower-fall {
+  from {
+    transform: translate(0, 0) rotate(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(var(--sway), 52vh) rotate(calc(var(--spin) / 2));
+  }
+  85% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(0, 105vh) rotate(var(--spin));
+    opacity: 0;
+  }
+}
+
+/* ---- the check ---- */
+
+.lny-verdict {
+  display: inline-block;
+  vertical-align: -0.2em;
+  margin-left: 0.35em;
+  width: 1.2em;
+  height: 1.2em;
+}
+
+/* ---- the walk to the bar ----
+   As the room goes dark, a string of lanterns across the top of the scrim
+   comes on, one by one: each a single slow swell, never a flash. */
+.lny-night {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.lny-night__hang {
+  position: absolute;
+  width: 40px;
+  height: 50px;
+  margin-left: -20px;
+  opacity: 0.25;
+  animation: lny-light 0.9s ease-out both;
+}
+
+.lny-night__lantern {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 6px rgba(255, 140, 60, 0.9)) drop-shadow(0 0 18px rgba(230, 60, 40, 0.6));
+}
+
+@keyframes lny-light {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---- Discord's picture-in-picture tile ----
+   A corner of someone else's screen. The palette stays; nothing else has room. */
+:root[data-discord-layout="pip"] .lny-window,
+:root[data-discord-layout="pip"] .lny-string,
+:root[data-discord-layout="pip"] .lny-corner,
+:root[data-discord-layout="pip"] .lny-shower {
+  display: none;
+}
+
+:root[data-discord-layout="pip"][data-occasion="lunar"] .menu-card {
+  padding-top: 8px;
+}
+
+/* ---- less motion ----
+   Every keyframe above. The costume still appears, at rest: the sign fully
+   lit, the lanterns hanging still, the cloche's envelope shown already open
+   with its bill up (it is what the press does) without moving, the walk's
+   lanterns already lit. The paper on a win is motion and nothing else, so it
+   goes. */
+@media (prefers-reduced-motion: reduce) {
+  .lny-window__hang,
+  .lny-sign__tube,
+  .lny-sign__hang,
+  .lny-string__hang,
+  .lny-cloche__img,
+  .lny-cloche__envelope,
+  .lny-envelope__flap,
+  .lny-envelope__bill,
+  .lny-night__hang {
+    animation: none !important;
+  }
+
+  .lny-cloche__btn--open .lny-cloche__img {
+    transform: translate(-4px, -8px) rotate(-32deg);
+  }
+
+  .lny-cloche__envelope {
+    transform: translateY(-14px);
+  }
+
+  .lny-envelope__flap {
+    transform: scaleY(-1);
+  }
+
+  .lny-envelope__bill {
+    transform: translateY(-9px);
+  }
+
+  .lny-night__hang {
+    opacity: 1;
+  }
+
+  .lny-shower {
+    display: none;
+  }
+}

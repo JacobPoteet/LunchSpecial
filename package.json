@@ -12,6 +12,7 @@
     "negroni": "vite --open \"/?bar=1&handoff=1&nightcap=negroni\"",
     "halloween": "vite --open \"/?occasion=halloween\"",
     "thanksgiving": "vite --open \"/?occasion=thanksgiving\"",
+    "lunar": "vite --open \"/?occasion=lunar\"",
     "admin": "vite --open /admin",
     "tunnel": "cloudflared tunnel --url http://localhost:5173",
     "build": "tsc -b && vite build",
