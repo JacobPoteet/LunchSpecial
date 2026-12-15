@@ -4,41 +4,30 @@ Daily Wordle-style game: guess the diner's "Special" (a world dish). 1950s diner
 
 **This file is rules, not documentation.** It carries what a change must not break and what the code can't tell you. How things work: read the code (pure folds in `shared/` and `worker/` each have a test beside them). Why they're shaped that way: the wiki (see "Documentation"). Area rules live in `.claude/rules/*.md` and load with the files they cover.
 
-Follows the workflow standard in the user CLAUDE.md: squash merges, `/ship` to land a PR, `/release` to cut one, bugs fixed when found. Deviations are listed at the end.
+Follows the workflow standard in the user CLAUDE.md: squash merges, `/release` to cut a release, bugs fixed when found. Deviations are listed at the end.
 
 ## Commands
 
 ```bash
 npm run dev          # vite dev (Worker in workerd via @cloudflare/vite-plugin), http://localhost:5173
-npm run play         # opens /play: a fresh round on a random dish, nothing saved (dev only)
-npm run ramen        # same, pinned to one dish (/play?special=ramen)
+npm run play         # opens /play: a fresh round on a random dish, nothing saved (dev only); `npm run ramen` pins one dish
 npm run lastcall     # hand-off harness: seeds a finished, won Special so the After Dark band is live
 npm run negroni      # a Nightcap on one named pour, opening hours ignored (?bar=1&nightcap=negroni)
-npm run halloween    # the diner in its Halloween costume (?occasion=halloween; works on any URL, any build)
-npm run thanksgiving # the same, in its Thanksgiving costume (?occasion=thanksgiving)
-npm run lunar        # the same, in its Lunar New Year costume (?occasion=lunar)
-npm run christmas    # the same, in its Christmas costume (?occasion=christmas)
+npm run halloween    # the diner in its Halloween costume (?occasion=halloween, any URL, any build); also thanksgiving, lunar, christmas
 npm run admin        # opens /admin at the login
-npm test             # vitest: worker/**/*.test.ts + shared/**/*.test.ts
-npm run check        # tsc -b (3 project refs: app / worker / node)
-npm run lint         # oxlint. rules-of-hooks is an error, exhaustive-deps a warning
 npm run a11y         # axe over the RUNNING game (needs `npm run dev` in another terminal)
 npm run db:migrate   # LOCAL D1 (db:migrate:remote for prod)
-npm run db:seed      # LOCAL D1, bootstrap only
 npm run db:export:remote    # dump PROD D1 → gitignored backups/. Take one before any prod DB work
 npm run db:export:catalog   # dishes+clues+schedule only, no player data, safe to share
-npm run cf-typegen   # regenerate .cloudflare/types after cloudflare.config.ts changes
-npm run docs:web     # rebuild docs/ingredient-web.js (maintainer one-off, output committed)
-npm run assets       # rebuild generated images (maintainer one-off, output committed; see ASSETS.md)
-npm run discord:register    # one-time /progress command registration
-npm run tunnel       # cloudflared quick tunnel → :5173, for testing inside real Discord
 ```
 
-Local admin password: `ADMIN_PASSWORD` in `.dev.vars` (gitignored). Browser preview: `.claude/launch.json`, server `lunch-special`. TypeScript 7 has no JS API for typescript-eslint, which is why lint is oxlint.
+`package.json` has the rest. `npm run check` is `tsc -b` and `npm run lint` is oxlint, since TypeScript 7 has no JS API for typescript-eslint.
+
+Local admin password: `ADMIN_PASSWORD` in `.dev.vars` (gitignored). Browser preview: `.claude/launch.json`, server `lunch-special`.
 
 ## Deploy and data safety
 
-**Live:** https://lunchspecial.app. Releases: `/release` (see "Cutting a release"); the tag push runs `deploy.yml` (test + check + remote migrate + deploy). `ci.yml` (test, check, lint, a11y) and `codeql.yml` run on push/PR to `main`.
+**Live:** https://lunchspecial.app. "Cutting a release" covers deploys.
 
 - **Prod D1 is the only copy of half the data.** `seed.sql` + `migrations/` rebuild the dish/drink *pool* only. `schedule`, `drink_schedule`, admin edits, analytics, requests, announcements, experiments and `sound_prefs` exist only in prod. Dashboard-vs-seed divergence is expected.
 - **`npm run db:seed:remote` is destructive** (replaces every booked Special). Never run it against prod. No automatic backup exists: export first.
@@ -128,7 +117,7 @@ No auto-opened how-to, and no `innerHTML` in announcements. `.claude/rules/first
 - **Build marker:** the footer's last line shows the version (`v1.7.0`, `*` if dirty; never sha or branch, which ride on `title` and the admin line). Always on, in page flow (never a fixed badge), not a setting, nothing reaches the server. `__BUILD__` is a vite `define`; folds take a `BuildInfo` and never read it (`shared/conventions.test.ts` enforces this for `worker/` and `shared/`). "No git" reads as `dev`.
 - Deliberate holes in hook dependency lists carry `eslint-disable-next-line react-hooks/exhaustive-deps` on the line before the array, reason in the comment above. `react/set-state-in-effect` is off in `.oxlintrc.json` on purpose.
 - `vitest.config.ts` is separate from `vite.config.ts` on purpose (tests must not load the cloudflare plugin); it covers `worker/` and `shared/`.
-- `tsc -b` is incremental and can report success on a stale graph; use `npx tsc -b --force` after changing a `shared/` type. Three composite projects: worker code uses no DOM libs. `.cloudflare/types/` is generated, never hand-edited.
+- `tsc -b` is incremental and can report success on a stale graph; use `npx tsc -b --force` after changing a `shared/` type. Three composite projects: worker code uses no DOM libs. `.cloudflare/types/` is generated (`npm run cf-typegen` after a `cloudflare.config.ts` change), never hand-edited.
 - Routes under `worker/routes/admin/` are mounted in a load-bearing order: `auth.ts` above the session guard, everything else below.
 - Public GETs with a `Cache-Control` header: `/api/dishes` and `/api/night/drinks` only (5 min). Keep it off `/daily`, `/occasions` and the beacons.
 - Don't add npm deps casually; the only runtime deps are hono, react, react-dom.
@@ -162,7 +151,7 @@ WCAG 2.1 AA for the game; `/admin` is exempt.
 - `docs/lessons/` is the one non-wiki doc surface (self-contained HTML walkthroughs; see its README).
 - **Check `docs/index.html` before coining a term.** It holds the vocabulary (beats, beat sheet, the Special, clue ticket, the check, Leftovers, Chef's Choice, note from the kitchen).
 
-**Before opening a PR:** (1) does this file still tell the truth? Edit it in the same PR. (2) Name the wiki notes the change affects under `## Wiki notes` in the PR body; `/release` writes them. (3) confirm labels; the wiki-path leak is caught by `npm test` on your machine (`gh label list` → `gh pr create --label`).
+**Before opening a PR,** check this file still tells the truth and edit it in the same PR. `npm test` on your machine catches a wiki-path leak.
 
 ## Verify a change
 
