@@ -118,7 +118,7 @@ export default function IssueComposer({
           <p className="dash-note" style={{ marginTop: 0 }}>
             No <code>GITHUB_TOKEN</code> is set, so nothing can be filed from here. Set a fine-grained personal
             access token with <strong>Issues: Read and write</strong> on{" "}
-            <strong>{board.repo || "the repo named in wrangler.jsonc"}</strong>:
+            <strong>{board.repo || "the repo named in cloudflare.config.ts"}</strong>:
           </p>
           <p className="dash-note">
             <code>npx wrangler secret put GITHUB_TOKEN</code> for production, or a line in <code>.dev.vars</code>{" "}

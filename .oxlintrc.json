@@ -23,5 +23,5 @@
     // to one run of the effect, so the "after render" hazard it names can't occur.
     "react/immutability": "off"
   },
-  "ignorePatterns": ["dist/", "node_modules/", "docs/", "worker-configuration.d.ts"]
+  "ignorePatterns": [".cloudflare/", "node_modules/", "docs/"]
 }

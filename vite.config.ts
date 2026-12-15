@@ -54,7 +54,13 @@ function buildInfo(): BuildInfo {
 }
 
 export default defineConfig({
-  plugins: [react(), cloudflare()],
+  plugins: [
+    react(),
+    // Local D1 stays where `wrangler d1 --local` puts it, so `npm run db:*` and
+    // `vite dev` read one database. The plugin's own default is
+    // .cloudflare/state, and `wrangler d1 export` can't be pointed there.
+    cloudflare({ persistState: { path: ".wrangler/state" } }),
+  ],
   define: {
     // Replaced textually at build time, so it must be JSON. Declared for the
     // app's typechecker in src/vite-env.d.ts; deliberately not referenced from

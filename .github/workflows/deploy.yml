@@ -35,18 +35,8 @@ jobs:
 
       - run: npm ci
 
-      # wrangler types derives Env's secret members (ADMIN_PASSWORD, SESSION_SECRET,
-      # DISCORD_CLIENT_ID, …) from .dev.vars, which is gitignored. Give the build a
-      # placeholder so the generated Env includes them. Values are dummy — the real
-      # secrets are set on the Worker itself (wrangler secret put) and are never
-      # needed at build time.
-      #
-      # Derived from the committed .dev.vars.example rather than spelled out, so
-      # adding a secret can't break the typecheck here and in ci.yml separately.
-      - run: grep -E '^[A-Z_]+=' .dev.vars.example | sed -E 's/=.*/=placeholder/' > .dev.vars
-
-      # worker-configuration.d.ts (Cloudflare runtime types + Env) is gitignored
-      # and generated, so CI must regenerate it before typecheck/build.
+      # .cloudflare/types (runtime types + Env) is gitignored and generated, so
+      # CI must generate it before typecheck/build.
       - run: npm run cf-typegen
 
       # Gate the deploy on the same checks CLAUDE.md prescribes.
@@ -59,7 +49,7 @@ jobs:
       # re-inserts every dish, which would wipe out edits made through /admin.
       - run: npx wrangler d1 migrations apply lunch-special-db --remote
 
-      # build (tsc -b && vite build) + wrangler deploy.
+      # build (tsc -b && vite build) + cf deploy of that output.
       # VITE_DISCORD_CLIENT_ID is a public build-time var baked into the client
       # bundle so the app can run as a Discord Activity. Set it as a repo
       # Actions *variable* (Settings → Secrets and variables → Actions →
