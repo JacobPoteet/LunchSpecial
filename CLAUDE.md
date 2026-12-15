@@ -27,7 +27,7 @@ npm run db:migrate   # LOCAL D1 (db:migrate:remote for prod)
 npm run db:seed      # LOCAL D1, bootstrap only
 npm run db:export:remote    # dump PROD D1 → gitignored backups/. Take one before any prod DB work
 npm run db:export:catalog   # dishes+clues+schedule only, no player data, safe to share
-npm run cf-typegen   # regenerate worker-configuration.d.ts after wrangler.jsonc changes
+npm run cf-typegen   # regenerate .cloudflare/types after cloudflare.config.ts changes
 npm run docs:web     # rebuild docs/ingredient-web.js (maintainer one-off, output committed)
 npm run assets       # rebuild generated images (maintainer one-off, output committed; see ASSETS.md)
 npm run discord:register    # one-time /progress command registration
@@ -44,9 +44,11 @@ Local admin password: `ADMIN_PASSWORD` in `.dev.vars` (gitignored). Browser prev
 - **`npm run db:seed:remote` is destructive** (replaces every booked Special). Never run it against prod. No automatic backup exists: export first.
 - **CI runs migrations (additive, idempotent), never the seed.**
 - **Never add `INSERT INTO schedule` or `INSERT INTO drink_schedule`.** Booking happens in /admin; unbooked days run on the deterministic fallback pick.
-- **Secrets** (`ADMIN_PASSWORD`, `SESSION_SECRET`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `DISCORD_PUBLIC_KEY`, `GITHUB_TOKEN`): `wrangler secret put`, persist across deploys. Discord and GitHub ones are optional; unconfigured, the feature degrades and nothing else breaks. **A new Worker secret must be added to `.dev.vars.example`**, or CI's placeholder `.dev.vars` lacks it and `tsc` fails. `GITHUB_REPO` and `VITE_DISCORD_CLIENT_ID` are public (the latter is a build-time Vite var, in `.env.local`, not `.dev.vars`). `DISCORD_BOT_TOKEN` is used only by `discord:register`.
+- **Secrets** (`ADMIN_PASSWORD`, `SESSION_SECRET`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `DISCORD_PUBLIC_KEY`, `GITHUB_TOKEN`): `wrangler secret put`, persist across deploys. Discord and GitHub ones are optional; unconfigured, the feature degrades and nothing else breaks. **A new Worker secret goes in `.dev.vars.example` and `worker/env.d.ts`** (`conventions.test.ts`), never in `cloudflare.config.ts`, where a declared secret is a required one. `GITHUB_REPO` and `VITE_DISCORD_CLIENT_ID` are public (the latter is a build-time Vite var, in `.env.local`, not `.dev.vars`). `DISCORD_BOT_TOKEN` is used only by `discord:register`.
 - `ci.yml` runs on every PR. Its `changes` job skips `test` and `a11y` when a PR touches only `**.md`, `docs/**` or `discord-assets/**`, and the `CI gate` job reports for all of them; `CI gate` is the required check on `main`. `codeql.yml` keeps the same three paths as `paths-ignore` and is not required. Keep the two lists in sync.
 - `deploy.yml` re-runs test + check on purpose and checks out with `fetch-depth: 0` (the build marker needs tags).
+
+**Two config files.** `cloudflare.config.ts` is the Worker (dev, build, `cf deploy`); `wrangler.jsonc` exists for `wrangler d1` and `wrangler secret put`, which can't read the other.
 
 ## Discord Activity
 
@@ -126,7 +128,7 @@ No auto-opened how-to, and no `innerHTML` in announcements. `.claude/rules/first
 - **Build marker:** the footer's last line shows the version (`v1.7.0`, `*` if dirty; never sha or branch, which ride on `title` and the admin line). Always on, in page flow (never a fixed badge), not a setting, nothing reaches the server. `__BUILD__` is a vite `define`; folds take a `BuildInfo` and never read it (`shared/conventions.test.ts` enforces this for `worker/` and `shared/`). "No git" reads as `dev`.
 - Deliberate holes in hook dependency lists carry `eslint-disable-next-line react-hooks/exhaustive-deps` on the line before the array, reason in the comment above. `react/set-state-in-effect` is off in `.oxlintrc.json` on purpose.
 - `vitest.config.ts` is separate from `vite.config.ts` on purpose (tests must not load the cloudflare plugin); it covers `worker/` and `shared/`.
-- `tsc -b` is incremental and can report success on a stale graph; use `npx tsc -b --force` after changing a `shared/` type. Three composite projects: worker code uses no DOM libs. `worker-configuration.d.ts` is generated, never hand-edited.
+- `tsc -b` is incremental and can report success on a stale graph; use `npx tsc -b --force` after changing a `shared/` type. Three composite projects: worker code uses no DOM libs. `.cloudflare/types/` is generated, never hand-edited.
 - Routes under `worker/routes/admin/` are mounted in a load-bearing order: `auth.ts` above the session guard, everything else below.
 - Public GETs with a `Cache-Control` header: `/api/dishes` and `/api/night/drinks` only (5 min). Keep it off `/daily`, `/occasions` and the beacons.
 - Don't add npm deps casually; the only runtime deps are hono, react, react-dom.

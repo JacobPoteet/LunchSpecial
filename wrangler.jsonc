@@ -1,13 +1,11 @@
 {
+  // For the D1 tooling only (`wrangler d1 …`, `wrangler secret put`). The Worker
+  // is configured, built and deployed from cloudflare.config.ts, which wrangler
+  // cannot read. shared/conventions.test.ts keeps the database here and there
+  // the same.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "lunch-special",
-  "main": "worker/index.ts",
   "compatibility_date": "2026-07-01",
-  "compatibility_flags": ["nodejs_compat"],
-  "assets": {
-    "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
-  },
   "d1_databases": [
     {
       "binding": "DB",
@@ -15,37 +13,5 @@
       "database_id": "f331205d-c816-48c9-b099-0fb15b7605ba",
       "migrations_dir": "migrations"
     }
-  ],
-  "observability": {
-    "enabled": true
-  },
-  // Where the back office's "File an issue" button posts. Not a secret — the
-  // repo is public and the name is worth being greppable — so it lives here as
-  // a plain var rather than in .dev.vars. The token that goes with it does not.
-  "vars": {
-    "GITHUB_REPO": "JacobPoteet/LunchSpecial"
-  }
-  // Secrets (set via `wrangler secret put`, never committed):
-  //   ADMIN_PASSWORD        — password for the /admin panel
-  //   SESSION_SECRET        — random string used to sign admin session cookies
-  //   DISCORD_CLIENT_ID     — Discord app id (public, but it travels with the
-  //                           secret below so the pair stays together)
-  //   DISCORD_CLIENT_SECRET — Discord app secret, for the Rich Presence OAuth
-  //                           token exchange (/api/discord/token). Optional:
-  //                           without it the game runs, minus presence.
-  //   DISCORD_PUBLIC_KEY    — Discord app's Ed25519 public key, used to verify
-  //                           that interactions really came from Discord
-  //                           (/api/discord/interactions). Optional: without it
-  //                           the endpoint answers 503 and the Activity's live
-  //                           progress message simply doesn't post.
-  //   PLAYER_ID_SECRET      — random string keying the one-way hash of a Discord
-  //                           player's id, so their progress survives the mobile
-  //                           app dropping storage (#251). Optional: without it
-  //                           Discord players are remembered by their device only.
-  //   GITHUB_TOKEN          — fine-grained PAT, Issues: Read and write on the
-  //                           repo in "vars" above and nothing else. Optional:
-  //                           without it the back office's issue composer says
-  //                           so instead of showing the form.
-  // NOT a secret here: the bot token. It's used once, by
-  // scripts/discord-register-command.mjs, and nothing in the running app has one.
+  ]
 }

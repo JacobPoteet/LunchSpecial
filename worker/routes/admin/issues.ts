@@ -28,7 +28,7 @@ const app = new Hono<{ Bindings: Env }>();
 // GITHUB_TOKEN is a Worker secret (a fine-grained PAT with Issues: Read and
 // write on this one repo, and nothing else). It never reaches the browser —
 // same rule as DISCORD_CLIENT_SECRET, and for the same reason: it can write to
-// the repository. GITHUB_REPO is a plain var in wrangler.jsonc, because
+// the repository. GITHUB_REPO is a plain var in cloudflare.config.ts, because
 // "JacobPoteet/LunchSpecial" is not a secret and is worth being greppable.
 
 interface GithubConfig {

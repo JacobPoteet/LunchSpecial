@@ -15,5 +15,5 @@
     "noUnusedParameters": true,
     "types": []
   },
-  "include": ["worker", "shared", "worker-configuration.d.ts"]
+  "include": ["worker", "shared", "cloudflare.config.ts", ".cloudflare/types/index.d.ts"]
 }

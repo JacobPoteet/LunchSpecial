@@ -208,3 +208,24 @@ describe("the game's screens speak through the catalog", () => {
     expect(offenders).toEqual([]);
   });
 });
+
+describe("Worker config", () => {
+  const text = (path: string) => readFileSync(join(ROOT, path), "utf8");
+
+  it("names the same D1 database for the Worker and for the wrangler tooling", () => {
+    const worker = text("cloudflare.config.ts");
+    const tooling = text("wrangler.jsonc");
+    const pick = (source: string, key: RegExp) => key.exec(source)?.[1];
+    const id = pick(tooling, /"database_id": "([^"]+)"/);
+    const name = pick(tooling, /"database_name": "([^"]+)"/);
+    expect(id).toBeTruthy();
+    expect(pick(worker, /\bid: "([^"]+)"/)).toBe(id);
+    expect(pick(worker, /bindings\.d1\(\{\s*name: "([^"]+)"/)).toBe(name);
+  });
+
+  it("types every secret the example file lists, and no others", () => {
+    const names = (source: string, line: RegExp) => [...source.matchAll(line)].map((m) => m[1]).sort();
+    const listed = names(text(".dev.vars.example"), /^#?\s*([A-Z_]+)=/gm);
+    expect(names(text("worker/env.d.ts"), /^\s+([A-Z_]+): string;/gm)).toEqual(listed);
+  });
+});

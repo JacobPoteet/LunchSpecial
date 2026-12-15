@@ -82,7 +82,7 @@ It also runs on demand from **Actions → Deploy to Cloudflare → Run workflow*
 
 GitHub builds the release changelog from the merged PRs' labels (`.github/release.yml`), so it falls out of the label each PR already carries instead of being written by hand. Dependency updates arrive as grouped weekly Dependabot PRs, and CodeQL runs security/quality analysis on every PR (`.github/workflows/codeql.yml`).
 
-Rebuilding the environment from scratch (already done once, unlikely to be needed again): `wrangler login` → `wrangler d1 create` and paste the id into `wrangler.jsonc` → `db:migrate:remote` + `db:seed:remote` → `wrangler secret put` the two Worker secrets → `npm run deploy` → add the two Actions secrets to arm CI. CLAUDE.md keeps the full record, including which account and token scopes.
+Rebuilding the environment from scratch (already done once, unlikely to be needed again): `wrangler login` → `wrangler d1 create` and paste the id into `cloudflare.config.ts` and `wrangler.jsonc` → `db:migrate:remote` + `db:seed:remote` → `wrangler secret put` the two Worker secrets → `npm run deploy` → add the two Actions secrets to arm CI. CLAUDE.md keeps the full record, including which account and token scopes.
 
 ## Discord Activity
 
