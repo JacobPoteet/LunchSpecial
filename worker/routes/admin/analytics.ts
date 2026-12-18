@@ -66,6 +66,7 @@ import {
 import { foldAudience, type AudienceRoundRow, type AudienceVisitRow } from "../../audience";
 import { assembleMenuMix, type MenuDishRow, type MenuScheduleRow } from "../../menu";
 import { addDays, gameToday, msUntilGameMidnight } from "../../../shared/time";
+import { BOOKED_HORIZON_DAYS, bookedRun } from "../../../shared/schedule";
 
 import { surfaceClause } from "./shared";
 
@@ -81,7 +82,7 @@ app.get("/dashboard", async (c) => {
     c.env.DB
       .prepare("SELECT s.dish_id, d.name FROM schedule s JOIN dishes d ON d.id = s.dish_id WHERE s.date = ?")
       .bind(tomorrow),
-    c.env.DB.prepare("SELECT date FROM schedule WHERE date >= ? AND date <= ?").bind(today, addDays(today, 59)),
+    c.env.DB.prepare("SELECT date FROM schedule WHERE date >= ? AND date <= ?").bind(today, addDays(today, BOOKED_HORIZON_DAYS - 1)),
     c.env.DB.prepare(
       `SELECT d.id, d.name, d.ingredients,
          (SELECT COUNT(*) FROM clues c WHERE c.dish_id = d.id) AS clue_count
@@ -108,15 +109,7 @@ app.get("/dashboard", async (c) => {
   const tonightRow = tonightRes.results[0] as { drink_id: number; name: string } | undefined;
 
   const scheduledSet = new Set((upcomingRes.results as { date: string }[]).map((r) => r.date));
-  let scheduledAhead = 0;
-  let firstGap: string | null = null;
-  for (let d = today, i = 0; i < 60; d = addDays(d, 1), i++) {
-    if (scheduledSet.has(d)) {
-      if (firstGap === null) scheduledAhead++;
-    } else if (firstGap === null) {
-      firstGap = d;
-    }
-  }
+  const { scheduledAhead, firstGap } = bookedRun(scheduledSet, today);
 
   const warnings: AdminDashboard["warnings"] = [];
   for (const d of dishesRes.results as { id: number; name: string; ingredients: string; clue_count: number }[]) {

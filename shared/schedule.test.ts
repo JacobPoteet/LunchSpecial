@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  BOOKED_HORIZON_DAYS,
+  bookedRun,
   buildBoard,
   DISH_MATCH_LIMIT,
   matchDishes,
@@ -283,5 +285,17 @@ describe("matchDishes", () => {
     const many = Array.from({ length: 40 }, (_, i) => dish({ id: i + 1, name: `Soup ${i}` }));
     expect(matchDishes("soup", many)).toHaveLength(DISH_MATCH_LIMIT);
     expect(matchDishes("soup", many, 3)).toHaveLength(3);
+  });
+});
+
+describe("bookedRun", () => {
+  it("counts the unbroken run from today and names the first gap", () => {
+    expect(bookedRun(new Set(["2026-09-09", "2026-09-10", "2026-09-11", "2026-09-13"]), TODAY)).toEqual({ scheduledAhead: 2, firstGap: "2026-09-12" });
+    expect(bookedRun(new Set(["2026-09-11"]), TODAY)).toEqual({ scheduledAhead: 0, firstGap: TODAY });
+  });
+
+  it("has no gap when the whole horizon is booked", () => {
+    const all = Array.from({ length: BOOKED_HORIZON_DAYS }, (_, i) => new Date(Date.parse(TODAY) + i * 86_400_000).toISOString().slice(0, 10));
+    expect(bookedRun(new Set(all), TODAY)).toEqual({ scheduledAhead: BOOKED_HORIZON_DAYS, firstGap: null });
   });
 });

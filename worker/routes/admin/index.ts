@@ -19,6 +19,7 @@ import occasions from "./occasions";
 import pantry from "./pantry";
 import requests from "./requests";
 import schedule from "./schedule";
+import wall from "./wall";
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -49,5 +50,6 @@ app.route("/", issues);
 app.route("/", bar);
 app.route("/", pantry);
 app.route("/", occasions);
+app.route("/", wall);
 
 export default app;

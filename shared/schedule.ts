@@ -23,7 +23,7 @@
 
 import type { AdminDishRow, Course, Region, ScheduleEntry } from "./types";
 import { REGION_LABELS, SERVABLE_COURSES } from "./types";
-import { daysBetween } from "./time";
+import { addDays, daysBetween } from "./time";
 import { rankByName } from "./search";
 
 /**
@@ -245,4 +245,19 @@ export function matchDishes(
 ): AdminDishRow[] {
   if (query.trim() === "") return dishes.slice(0, limit);
   return rankByName(query, dishes, limit);
+}
+
+/** How far ahead the dashboard and the wall look for the first unbooked day, today included. */
+export const BOOKED_HORIZON_DAYS = 60;
+
+/**
+ * How many days in a row are booked from `today` on, and the first that isn't.
+ * `firstGap` is null when the whole horizon is booked.
+ */
+export function bookedRun(booked: ReadonlySet<string>, today: string): { scheduledAhead: number; firstGap: string | null } {
+  for (let i = 0; i < BOOKED_HORIZON_DAYS; i++) {
+    const day = addDays(today, i);
+    if (!booked.has(day)) return { scheduledAhead: i, firstGap: day };
+  }
+  return { scheduledAhead: BOOKED_HORIZON_DAYS, firstGap: null };
 }
