@@ -1,8 +1,10 @@
 import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { cloudflare } from "@cloudflare/vite-plugin";
 import type { BuildInfo } from "./shared/build.ts";
+import { devVarNames } from "./shared/devvars";
 
 /**
  * One git command, or "" if it can't be answered. Nothing here may throw: a
@@ -53,13 +55,29 @@ function buildInfo(): BuildInfo {
   };
 }
 
-export default defineConfig({
+/**
+ * The secrets `.dev.vars` sets, declared for the dev Worker. The plugin hands it
+ * only declared secrets, and cloudflare.config.ts can't declare them: there, a
+ * declared secret is one every deploy requires.
+ */
+function localSecrets(): Record<string, { type: "secret" }> {
+  if (!existsSync(".dev.vars")) return {};
+  return Object.fromEntries(devVarNames(readFileSync(".dev.vars", "utf8")).map((name) => [name, { type: "secret" }]));
+}
+
+export default defineConfig(({ command, isPreview }) => ({
   plugins: [
     react(),
     // Local D1 stays where `wrangler d1 --local` puts it, so `npm run db:*` and
     // `vite dev` read one database. The plugin's own default is
     // .cloudflare/state, and `wrangler d1 export` can't be pointed there.
-    cloudflare({ persistState: { path: ".wrangler/state" } }),
+    cloudflare({
+      persistState: { path: ".wrangler/state" },
+      config: (loaded) =>
+        command === "serve" && !isPreview && loaded.worker
+          ? { ...loaded, worker: { ...loaded.worker, env: { ...loaded.worker.env, ...localSecrets() } } }
+          : loaded,
+    }),
   ],
   define: {
     // Replaced textually at build time, so it must be JSON. Declared for the
@@ -86,4 +104,4 @@ export default defineConfig({
     // Vite 403s the *.trycloudflare.com Host header). Dev-only; no prod effect.
     allowedHosts: [".trycloudflare.com"],
   },
-});
+}));
