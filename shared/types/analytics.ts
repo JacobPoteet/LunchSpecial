@@ -1544,3 +1544,36 @@ export interface CameBack {
   atRisk: number;
   pending: number;
 }
+
+/**
+ * What a wall dashboard (Marquee) polls: today against the usual pace, five
+ * weeks of days, and how far ahead the Specials are booked. Every number means
+ * what it means on /admin. Recent rows only, so a poll stays cheap as history
+ * grows, and no dish name, so the wall can't spoil the puzzle.
+ */
+export interface WallReport {
+  /** The server's ET today. */
+  today: string;
+  /** Today's part-day. Null `pace` means too little history for a baseline. */
+  now: {
+    players: PlayerSplit;
+    started: number;
+    /** Mean games started by this ET hour over the last `days` active days. */
+    pace: { typical: number; days: number } | null;
+    /** The most recent round start in the window, an ISO-8601 UTC instant. */
+    lastStartedAt: string | null;
+  };
+  /** The last {@link WALL_WEEKS} weeks of complete ET days, oldest first, quiet days included. */
+  days: { date: string; players: number; started: number }[];
+  /** The same days in sevens, oldest first. `players` are distinct devices over the week. */
+  weeks: (ActiveWindow & { started: number })[];
+  /** Last week's players against the week before; `clear` is the dashboard's noise test. */
+  change: { delta: number; clear: boolean };
+  /** Today's Special rounds won, of those finished, over the last seven complete days. */
+  won: Tally;
+  /** Days in a row with a booked Special, today included. */
+  bookedAhead: number;
+}
+
+/** How many complete weeks {@link WallReport} covers. */
+export const WALL_WEEKS = 5;
