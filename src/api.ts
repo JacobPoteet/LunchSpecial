@@ -24,6 +24,7 @@ import { gameToday } from "../shared/time";
 import { errorCopy, isPlayerErrorCode, type PlayerErrorCode } from "../shared/errors";
 import type { Messages } from "../shared/i18n/messages";
 import { currentClient } from "./discord/bootstrap";
+import { reportFault } from "./faults";
 import { playerIdSource } from "./game/storage";
 import { speakingLocale } from "./i18n/store";
 
@@ -62,6 +63,9 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const body = (await res.json().catch(() => null)) as (T & { error?: string; code?: unknown }) | null;
   if (!res.ok || body === null) {
     if (body?.error) throw new ApiError(body.error, isPlayerErrorCode(body.code) ? body.code : null, res.status);
+    // The Worker reports its own 500s, which come with words. One without them
+    // died before it could.
+    if (res.status >= 500) reportFault("reply", new Error(`${path.split("?")[0]} answered ${res.status} with no JSON`));
     throw new ApiError(`Request failed (${res.status})`, "failed", res.status);
   }
   return body;

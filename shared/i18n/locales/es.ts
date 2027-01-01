@@ -405,6 +405,12 @@ const es: Messages = {
     bar_closed: "La barra está cerrada.",
     nothing_on_tap: "Esta noche no hay nada que servir.",
   } satisfies Record<PlayerErrorCode, string>,
+  // ---- The sign over a page that crashed (src/game/Boundary.tsx) ----
+  crash: {
+    sign: "Se nos cayó la bandeja",
+    body: "El juego tuvo un problema y se detuvo. Recarga la página para seguir.",
+    reload: "Recargar",
+  },
   closed: {
     sign: "Lo sentimos: estamos cerrados",
     body: "La cocina no contesta. Revisa tu conexión y vuelve a intentarlo.",

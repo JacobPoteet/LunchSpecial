@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  ApiError,
   beaconComplete,
   beaconShare,
   beaconStart,
@@ -30,6 +31,7 @@ import {
   useTicketStack,
 } from "./components";
 import { Icon } from "./Icon";
+import { reportFault } from "../faults";
 import AnnouncementModal from "./AnnouncementModal";
 import ArchiveModal from "./ArchiveModal";
 import { BuildTag } from "./BuildTag";
@@ -854,6 +856,7 @@ export default function GamePage({ onEnterBar }: { onEnterBar: () => void }) {
         setDaily(dailyInfo);
       })
       .catch((e: Error) => {
+        if (!(e instanceof ApiError)) reportFault("load", e);
         if (!cancelled) setLoadError(e);
       });
     return () => {
@@ -1017,6 +1020,7 @@ export default function GamePage({ onEnterBar }: { onEnterBar: () => void }) {
           }
         }
       } catch (e) {
+        if (!(e instanceof ApiError)) reportFault("guess", e);
         setError(e as Error);
         setPending(null); // roll the optimistic row back off the board
       } finally {

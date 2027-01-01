@@ -2162,6 +2162,16 @@ textarea.dish-request__input {
   line-height: 1.45;
 }
 
+/* The sign over a page that crashed (Boundary.tsx). It stands alone, outside
+   .scene, since whatever broke may be in there. */
+.crash {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--space-16) var(--space-12);
+  box-sizing: border-box;
+}
+
 /* The raw failure text. Deliberately quiet — the sign above already says what
    happened in the player's terms; this is only here for the one person in a
    hundred who'll paste it into a bug report. */

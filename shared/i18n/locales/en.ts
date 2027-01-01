@@ -423,6 +423,12 @@ const en = {
     bar_closed: "The bar is closed.",
     nothing_on_tap: "Nothing on tap tonight.",
   } satisfies Record<PlayerErrorCode, string>,
+  // ---- The sign over a page that crashed (src/game/Boundary.tsx) ----
+  crash: {
+    sign: "Dropped the tray",
+    body: "The game hit a problem and had to stop. Reload the page to carry on.",
+    reload: "Reload",
+  },
   closed: {
     sign: "Sorry — we're closed",
     body: "The kitchen isn't answering. Check your connection and try again.",
