@@ -51,6 +51,19 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- A browser too old to read the game's script never reaches src/faults.ts,
+         so this says so once. It stands down when the game starts. -->
+    <script>
+      addEventListener("error", function (e) {
+        if (window.faultsWatched || !e.error || !/\/assets\//.test(e.filename || "")) return;
+        window.faultsWatched = true;
+        fetch("/api/faults", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ kind: "boot", screen: "diner", name: e.error.name, message: e.message, stack: "at " + e.filename + ":" + e.lineno + ":" + e.colno + "\n" + e.error.stack }),
+        }).catch(function () {});
+      });
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

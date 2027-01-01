@@ -2,6 +2,8 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import { initDiscord } from "./discord/bootstrap";
+import { reportFault, watchForFaults } from "./faults";
+import { Boundary } from "./game/Boundary";
 import { applyHandoffHarness } from "./game/devHarness";
 import { applyShowcase } from "./game/showcase";
 import { primeLocale } from "./i18n/store";
@@ -10,10 +12,14 @@ import "./styles/base.css";
 import "./styles/game.css";
 import "./styles/admin.css";
 
+watchForFaults();
+
 function mount() {
   createRoot(document.getElementById("root")!).render(
     <StrictMode>
-      <App />
+      <Boundary>
+        <App />
+      </Boundary>
     </StrictMode>,
   );
 }
@@ -33,4 +39,7 @@ function mount() {
 // costume, and caps its own wait (src/occasions/store.ts): a decoration never
 // holds the board up for long. The language is primed the same way, so the
 // first frame speaks it (src/i18n/store.ts).
-void Promise.all([initDiscord(), applyHandoffHarness(), applyShowcase(), primeOccasion(), primeLocale()]).then(mount);
+void Promise.all([initDiscord(), applyHandoffHarness(), applyShowcase(), primeOccasion(), primeLocale()])
+  // None of these should fail, and none is worth a blank page if one does.
+  .catch((error: unknown) => reportFault("boot", error))
+  .then(mount);

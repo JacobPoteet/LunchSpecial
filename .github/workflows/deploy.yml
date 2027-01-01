@@ -58,3 +58,14 @@ jobs:
       - run: npm run deploy
         env:
           VITE_DISCORD_CLIENT_ID: ${{ vars.VITE_DISCORD_CLIENT_ID }}
+
+      # The maps that read a minified stack in an automatic bug report
+      # (scripts/fault.mjs). Last, so a failed upload never holds up a deploy.
+      - run: echo "SHORT_SHA=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sourcemaps-${{ env.SHORT_SHA }}
+          path: .cloudflare/output/**/*.js.map
+          include-hidden-files: true
+          overwrite: true
+          retention-days: 90

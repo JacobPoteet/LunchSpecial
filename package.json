@@ -27,6 +27,7 @@
     "assets": "node scripts/build-assets.mjs",
     "docs:web": "node scripts/build-ingredient-web.mjs",
     "discord:register": "node scripts/discord-register-command.mjs",
+    "fault": "node scripts/fault.mjs",
     "db:migrate": "wrangler d1 migrations apply lunch-special-db --local",
     "db:migrate:remote": "wrangler d1 migrations apply lunch-special-db --remote",
     "db:seed": "wrangler d1 execute lunch-special-db --local --file=seed/seed.sql",

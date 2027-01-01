@@ -7,14 +7,13 @@ import type { IssueBoard } from "../../../shared/types";
 import {
   buildIssueBody,
   GITHUB_API,
+  githubConfig,
   githubError,
   githubHeaders,
   parseIssueInput,
-  parseRepo,
   toIssue,
   toIssues,
   toLabels,
-  type GithubRepo,
 } from "../../github";
 
 const app = new Hono<{ Bindings: Env }>();
@@ -30,20 +29,6 @@ const app = new Hono<{ Bindings: Env }>();
 // same rule as DISCORD_CLIENT_SECRET, and for the same reason: it can write to
 // the repository. GITHUB_REPO is a plain var in cloudflare.config.ts, because
 // "JacobPoteet/LunchSpecial" is not a secret and is worth being greppable.
-
-interface GithubConfig {
-  repo: GithubRepo;
-  /** `owner/name`, for the URLs and for anything shown to a human. */
-  slug: string;
-  token: string;
-}
-
-function githubConfig(env: Env): GithubConfig | null {
-  const token = env.GITHUB_TOKEN;
-  const repo = parseRepo(env.GITHUB_REPO);
-  if (!token || !repo) return null;
-  return { repo, slug: `${repo.owner}/${repo.name}`, token };
-}
 
 /**
  * Everything the composer needs on open, in one round trip: the repo's labels

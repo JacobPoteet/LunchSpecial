@@ -29,6 +29,12 @@ export default defineConfig({
       // repo is public and the name is worth being greppable. The token that
       // goes with it is one.
       GITHUB_REPO: bindings.text("JacobPoteet/LunchSpecial"),
+      // Which build an error came from (worker/faults.ts): the commit names its
+      // source maps, and the deploy time tells a regression from an old build.
+      // Empty outside CI.
+      BUILD_COMMIT: bindings.text((process.env.GITHUB_SHA ?? "").slice(0, 7)),
+      BUILD_VERSION: bindings.text(/^v\d/.test(process.env.GITHUB_REF_NAME ?? "") ? process.env.GITHUB_REF_NAME! : ""),
+      CF_VERSION_METADATA: bindings.versionMetadata(),
     },
   },
 });

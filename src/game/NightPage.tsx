@@ -67,7 +67,8 @@ import { currentNight, isBarOpen, lastCallGraceNight, nightDateLabel, tzOffsetMi
 import { lunchAdmits } from "../../shared/night";
 import { puzzleNumberFor } from "./archive";
 import { devIgnoresBarHours } from "./devHarness";
-import { errorText, localToday } from "../api";
+import { ApiError, errorText, localToday } from "../api";
+import { reportFault } from "../faults";
 import { hms } from "../../shared/time";
 import { liveStreak } from "../../shared/streak";
 
@@ -330,6 +331,7 @@ export default function NightPage({ onLeave }: { onLeave: () => void }) {
       const nightcap = await fetchNightcap(night, preview, pin);
       if (!cancelled) setInfo(nightcap);
     })().catch((e: Error) => {
+      if (!(e instanceof ApiError)) reportFault("load", e);
       if (!cancelled) setLoadError(e);
     });
     return () => {
@@ -463,6 +465,7 @@ export default function NightPage({ onLeave }: { onLeave: () => void }) {
           setStats(loadNightStats());
         }
       } catch (e) {
+        if (!(e instanceof ApiError)) reportFault("guess", e);
         setError(e as Error);
         setPending(null);
       } finally {

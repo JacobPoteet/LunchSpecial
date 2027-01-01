@@ -5,6 +5,7 @@ import { Hono } from "hono";
 import adminRoutes from "./routes/admin";
 import analyticsRoutes from "./routes/analytics";
 import discordRoutes from "./routes/discord";
+import faultRoutes, { keepServerFault } from "./routes/faults";
 import kidsMenuRoutes from "./routes/kidsmenu";
 import nightcapRoutes from "./routes/nightcap";
 import publicRoutes from "./routes/public";
@@ -27,11 +28,14 @@ app.route("/api/night", nightcapRoutes);
 app.route("/api/stats", statsRoutes);
 // The Kids' Menu, the short list offered from the fourth miss. See routes/kidsmenu.ts.
 app.route("/api/kids-menu", kidsMenuRoutes);
+// Errors players' browsers hit, grouped and filed to GitHub. See worker/faults.ts.
+app.route("/api/faults", faultRoutes);
 app.route("/api", publicRoutes);
 
 app.notFound((c) => c.json({ error: "Not found" }, 404));
 app.onError((err, c) => {
   console.error(JSON.stringify({ message: "unhandled error", error: String(err), path: c.req.path }));
+  keepServerFault(c, err);
   return c.json({ error: "Something went wrong in the kitchen" }, 500);
 });
 

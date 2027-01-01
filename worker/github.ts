@@ -29,6 +29,21 @@ export function parseRepo(raw: string | undefined | null): GithubRepo | null {
   return { owner, name };
 }
 
+export interface GithubConfig {
+  repo: GithubRepo;
+  /** `owner/name`, for the URLs and for anything shown to a human. */
+  slug: string;
+  token: string;
+}
+
+/** Where issues go and the token that files them, or null when either is missing. */
+export function githubConfig(env: { GITHUB_TOKEN?: string; GITHUB_REPO?: string }): GithubConfig | null {
+  const token = env.GITHUB_TOKEN;
+  const repo = parseRepo(env.GITHUB_REPO);
+  if (!token || !repo) return null;
+  return { repo, slug: `${repo.owner}/${repo.name}`, token };
+}
+
 /**
  * The headers every call needs. `User-Agent` is not optional — GitHub answers
  * 403 without one — and workerd won't supply a default the way a browser does.

@@ -90,6 +90,9 @@ export default defineConfig(({ command, isPreview }) => ({
   // wouldn't resolve it to a URL.
   assetsInclude: ["**/*.m4a", "**/*.opus"],
   build: {
+    // Maps that no file points at. deploy.yml keeps them, so a minified stack in
+    // a bug report can be read (scripts/fault.mjs).
+    sourcemap: "hidden",
     // Audio must stay a file, never a base64 data URI. The default inlines any
     // asset under 4KB, which several of the short one-shots will be — and an
     // inlined sound is bytes in the JS bundle that every visitor parses whether

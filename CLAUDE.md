@@ -18,6 +18,7 @@ npm run admin        # opens /admin at the login
 npm run a11y         # axe over the RUNNING game (needs `npm run dev` in another terminal)
 npm run db:migrate   # LOCAL D1 (db:migrate:remote for prod)
 npm run db:export:remote    # dump PROD D1 → gitignored backups/. Take one before any prod DB work
+npm run fault        # recent errors from prod, or one in full: `npm run fault -- <id from the issue title>`
 npm run db:export:catalog   # dishes+clues+schedule only, no player data, safe to share
 ```
 
@@ -92,6 +93,10 @@ A family is a **partition, never a graph**; all of it is `shared/families.ts`. C
 - **Never report "unmeasured" as zero.** NULL `visited`, `country`, `dish_id`, `source` mean pre-feature rows: `untracked`, never a slice or a dish.
 - **On-screen copy is a fragment.** State the fact ("No guesses on file."), never the method or the reasoning; that lives in code comments and the wiki. No "What this counts" fold-outs. Unmeasured still never reads as zero, just in fewer words.
 - The rest: `.claude/rules/dashboard.md`.
+
+## Automatic bug reports
+
+Errors players hit are grouped in D1 (`faults`) and filed here as `auto-report` issues. **The issue is public and so is `/api/faults`: an issue carries closed sets and numbers, never the message, the stack, or anything a browser typed.** A caught error that isn't an `ApiError` goes through `reportFault()` (`src/faults.ts`) or nobody hears of it. The rest: `.claude/rules/faults.md`.
 
 ## First visit, notices, requests, sound
 
